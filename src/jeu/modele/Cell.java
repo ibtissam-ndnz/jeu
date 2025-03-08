@@ -2,10 +2,12 @@ package jeu.modele;
 
 public class Cell {
 
-    public boolean clicked; 
+    private boolean clicked; 
+    private boolean hasShip;
 
-    public Cell(boolean clicked) {
+    public Cell(boolean clicked, boolean hasShip) {
         this.clicked = clicked;
+        this.hasShip = hasShip;
     }
 
 
@@ -16,6 +18,15 @@ public class Cell {
 
     public void setClicked(boolean clicked) {
         this.clicked = clicked;
+    }
+    
+    public boolean getHasShip() {
+        return this.hasShip;
+    }
+
+
+    public void setHasShip(boolean hasShip) {
+        this.hasShip = hasShip;
     }
 }
 
