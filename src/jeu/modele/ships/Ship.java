@@ -17,8 +17,8 @@ public abstract class Ship{
     public Ship(int x, int y, int size, boolean horizontal){
         this.size = size;
         this.horizontal = horizontal;
-	this.pos = new boolean[10][10];
-	this.hit = new boolean[10];
+		  this.pos = new boolean[10][10];
+	     this.hit = new boolean[size]; 
 
         if (this.horizontal){
             for(int i = 0; i < this.size; i++){
