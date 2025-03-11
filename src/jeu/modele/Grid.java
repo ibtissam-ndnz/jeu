@@ -14,7 +14,7 @@ public class Grid{
 	public Ship[] ship;
 
 	public Grid(){
-		this.ship = new Ship[10];
+		this.ship = new Ship[5];
 		this.grid = new Cell[SIZE][SIZE];
 		for(int i=0;i<SIZE;i++){
 			for(int j=0;j<SIZE;j++){
@@ -22,6 +22,11 @@ public class Grid{
 			}
 		}
 	}
+	
+	public Cell[][] getGrid(){
+		return this.grid;
+	}
+
 	
 	@Override
 	public String toString(){
@@ -43,44 +48,4 @@ public class Grid{
 		return s;
 	}
 	
-	public void placeShip(Ship ship){
-		List<Point> pos = ship.getPos();
-		for (Point i : pos) {
-			this.grid[i.x][i.y].setHasShip(true);
-        	}
-	}
-
-
-    	public String validateShipPlacement(Ship ship) {
-	        for(Point p : ship.getPos()){
-	            if(p.x < 0 || p.x >= SIZE || p.y < 0 || p.y >= SIZE){
-                	return "Invalid coordinates (" + p.x + "," + p.y + ")";
-            	    }
-            	    if(grid[p.x][p.y].getHasShip()){
-                	return "You already have a boat at (" + p.x + "," + p.y + ")";
-            	    }
-        	}
-        	return "valid";
-    	}
-
-
-    	public String fireShot(int x, int y) {
-        	if (x < 0 || x >= SIZE || y < 0 || y >= SIZE) {
-                    return "Invalid coordinates";
-        	}
-        	Cell cell = grid[x][y];
-        	if (cell.isClicked()) {
-        	    return "Already clicked";
-        	}
-        	cell.setClicked(true);
-        	if (cell.getHasShip()) {
-        	    return "Hit";
-        	} else {
-            	    return "Miss";
-        	}
-    	}
-
-
-
-
 }
