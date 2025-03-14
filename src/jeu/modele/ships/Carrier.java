@@ -6,8 +6,14 @@ import java.util.ArrayList;
 import java.awt.Point;
 
 public class Carrier extends Ship{
-	public Carrier(int x, int y, boolean horizontal){
-		super(x,y,5,horizontal);
+	public Carrier(int x, int y, int direction){
+		super(5, direction);
+		setPosition(x,y);
+	}
+	
+	@Override
+	public String toString(){
+		return "Carrier --> taille 5";
 	}
 	
 }

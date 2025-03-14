@@ -6,8 +6,13 @@ import java.util.ArrayList;
 import java.awt.Point;
 
 public class Destroyer extends Ship{
-	public Destroyer(int x, int y, boolean horizontal){
-		super(x,y,3,horizontal);
+	public Destroyer(int x, int y, int direction){
+		super(3, direction);
+		setPosition(x,y);
 	}
 	
+	@Override
+	public String toString(){
+		return "Destroyer --> taille 3";
+	}
 }

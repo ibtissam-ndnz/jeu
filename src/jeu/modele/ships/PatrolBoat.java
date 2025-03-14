@@ -6,8 +6,14 @@ import java.util.ArrayList;
 import java.awt.Point;
 
 public class PatrolBoat extends Ship{
-	public PatrolBoat(int x, int y, boolean horizontal){
-		super(x,y,5,horizontal);
+	public PatrolBoat(int x, int y, int direction){
+		super(2, direction);
+		setPosition(x,y);
+	}
+	
+	@Override
+	public String toString(){
+		return "PatrolBoat --> taille 2";
 	}
 	
 }

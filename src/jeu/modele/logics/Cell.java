@@ -1,4 +1,4 @@
-package jeu.modele;
+package jeu.modele.logics;
 
 public class Cell {
 
@@ -11,7 +11,7 @@ public class Cell {
     }
 
 
-    public boolean isClicked() {
+    public boolean getClicked() {
         return this.clicked;
     }
 
