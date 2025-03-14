@@ -1,5 +1,6 @@
 package jeu.modele.logics;
 
+import jeu.util.AbstractModeleEcoutable;
 import jeu.modele.ships.Ship;
 import java.util.ArrayList;
 import java.util.List;
@@ -7,14 +8,13 @@ import java.awt.Point;
 import jeu.modele.ships.*;
 import jeu.modele.players.*;
 
-public class BatailleNavale {
+public class BatailleNavale extends AbstractModeleEcoutable {
     public static final int SIZE = 10;
     public Player player1;
     public Player player2;
     public Grid grid1;
     public Grid grid2;
     public Player currentPlayer;
-    
 
     public BatailleNavale(Player player1, Player player2) {
         this.player1 = player1;
@@ -30,6 +30,7 @@ public class BatailleNavale {
 
     public void setCurrentPlayer(Player currentPlayer) {
         this.currentPlayer = currentPlayer;
+        fireChangement(); 
     }
     
     public Grid getCurrentGrid(){
@@ -51,6 +52,7 @@ public class BatailleNavale {
         for (Point i : pos) {
             this.getCurrentGrid().getGrid()[i.x][i.y].setHasShip(true);
         }
+        fireChangement(); 
     }
 
     public int isPlacementValid(Ship ship) {
@@ -75,6 +77,7 @@ public class BatailleNavale {
 		else{
 			this.currentPlayer = this.player1;
 		}
+		fireChangement(); 
     }
     
     public int fireShot(int x, int y, Grid grid){
@@ -83,10 +86,13 @@ public class BatailleNavale {
             return 2;
         }
         cell.setClicked(true);
-        if (cell.getHasShip()) 
+        if (cell.getHasShip()) {
+            fireChangement();
             return 0;
-        else 
+        } else {
+            fireChangement(); 
             return 1;
+        }
     }
     
     public boolean isOver(){

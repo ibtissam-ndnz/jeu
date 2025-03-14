@@ -1,18 +1,20 @@
 package jeu.modele.plays;
 
+import jeu.util.*;
 import jeu.modele.players.*;
 import jeu.modele.logics.*;
+import jeu.util.EcouteurModele;
 
-public class Orchestrator {
+public class Orchestrator implements EcouteurModele {
 
     BatailleNavale game;
 
     public Orchestrator(BatailleNavale game) {
         this.game = game;
+        this.game.ajoutEcouteur(this); 
     }
 
     public void play() {
-
         System.out.println(this.game.player1 + ", c'est votre tour de choisir vos bateaux!");
         this.game.player1.placeShips(this.game);
 
@@ -32,6 +34,14 @@ public class Orchestrator {
         }
 
         System.out.println("Le jeu est termine! Le gagneur est " + this.game.getWinner() + "!");
+    }
+
+    @Override
+    public void modeleMisAJour(Object source) {
+        if (source instanceof BatailleNavale) {
+            BatailleNavale game = (BatailleNavale) source;
+            System.out.println("L'état du jeu a changé!");
+        }
     }
 }
 

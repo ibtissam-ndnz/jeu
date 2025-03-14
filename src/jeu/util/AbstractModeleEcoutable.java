@@ -1,4 +1,4 @@
-package semaphore.util;
+package jeu.util;
 
 import java.util.ArrayList;
 import java.util.List;
