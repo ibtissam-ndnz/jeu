@@ -96,14 +96,22 @@ public class BatailleNavale extends AbstractModeleEcoutable {
     }
     
     public boolean isOver(){
-    	for(int i=0;i<10;i++){
+	MyIterator iter = this.getOppositeGrid().iterator();
+	while (iter.hasNext()){
+		Cell cell = iter.next();
+		if (cell.getHasShip() && !cell.getClicked()){
+			return false;
+		}
+	}
+
+    	/*for(int i=0;i<10;i++){
     		for(int j=0;j<10;j++){
     			if(this.getOppositeGrid().getGrid()[i][j].getHasShip()){
     				if(!this.getOppositeGrid().getGrid()[i][j].getClicked())
     					return false;
     			}
     		}
-    	}
+    	}*/
     	return true;
     }
     
