@@ -3,7 +3,6 @@ package jeu.modele.plays;
 import jeu.util.*;
 import jeu.modele.players.*;
 import jeu.modele.logics.*;
-import jeu.util.EcouteurModele;
 
 public class Orchestrator implements EcouteurModele {
 
@@ -24,16 +23,16 @@ public class Orchestrator implements EcouteurModele {
         this.game.player2.placeShips(this.game);
 
         while (!game.isOver()) {
-        	game.changePlayer();
+            game.changePlayer();
             System.out.println("C'est le tour de " + this.game.getCurrentPlayer());
-			System.out.println("La situation de votre grille : ");
-			System.out.println(this.game.getCurrentGrid());
-			System.out.println("La situation de la grille de votre opposant : ");
-			System.out.println(this.game.getOppositeGrid().shotGridToString());
+            System.out.println("La situation de votre grille : ");
+            System.out.println(this.game.getCurrentGrid());
+            System.out.println("La situation de la grille de votre opposant : ");
+            System.out.println(this.game.getOppositeGrid().shotGridToString());
             this.game.getCurrentPlayer().attack(this.game);
         }
 
-        System.out.println("Le jeu est termine! Le gagneur est " + this.game.getWinner() + "!");
+        System.out.println("Le jeu est terminé! Le gagnant est " + this.game.getWinner() + "!");
     }
 
     @Override

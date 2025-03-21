@@ -25,11 +25,9 @@ public class Grid{
 		return this.grid;
 	}
 	
-///////////////////////////
 	public MyIterator iterator(){
 		return new MyIterator(this.grid);
 	}
-//////////////////////////
 
 	public String shotGridToString() {
 		String s = "    A  B  C  D  E  F  G  H  I  J \n";

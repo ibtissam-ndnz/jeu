@@ -1,14 +1,13 @@
 package jeu.modele.logics;
 
-import jeu.util.AbstractModeleEcoutable;
-import jeu.modele.ships.Ship;
-import java.util.ArrayList;
-import java.util.List;
-import java.awt.Point;
 import jeu.modele.ships.*;
 import jeu.modele.players.*;
+import java.util.List;
+import java.awt.Point;
+import jeu.util.*;
 
 public class BatailleNavale extends AbstractModeleEcoutable {
+
     public static final int SIZE = 10;
     public Player player1;
     public Player player2;
@@ -30,93 +29,101 @@ public class BatailleNavale extends AbstractModeleEcoutable {
 
     public void setCurrentPlayer(Player currentPlayer) {
         this.currentPlayer = currentPlayer;
-        fireChangement(); 
+        fireChangement();
     }
-    
-    public Grid getCurrentGrid(){
-    	if (this.currentPlayer.equals(this.player1)){
-    		return this.grid1;
-    	}
-    	return this.grid2;
+
+    public Grid getCurrentGrid() {
+        return this.currentPlayer.equals(this.player1) ? this.grid1 : this.grid2;
     }
-    
-    public Grid getOppositeGrid(){
-    	if (this.currentPlayer.equals(this.player1)){
-    		return this.grid2;
-    	}
-    	return this.grid1;
+
+    public Grid getOppositeGrid() {
+        return this.currentPlayer.equals(this.player1) ? this.grid2 : this.grid1;
     }
 
     public void placeShip(Ship ship) {
         List<Point> pos = ship.getPos();
-        for (Point i : pos) {
-            this.getCurrentGrid().getGrid()[i.x][i.y].setHasShip(true);
+        for (Point p : pos) {
+            this.getCurrentGrid().getGrid()[p.x][p.y].setHasShip(true);
         }
-        fireChangement(); 
+        fireChangement();
     }
 
-    public int isPlacementValid(Ship ship) {
-        for (Point p : ship.getPos()) {
-            if (p.x < 0 || p.x >= SIZE || p.y < 0 || p.y >= SIZE) {
-                return 1; 
-            } else if (this.getCurrentGrid().getGrid()[p.x][p.y].getHasShip()) {
-                return 2; 
+    public int fireShot(int x, int y, Grid grid) {
+        Cell cell = grid.getGrid()[x][y];
+        if (cell.getClicked()) {
+            return 2;  
+        }
+        cell.setClicked(true);
+
+        if (cell.getHasShip()) {
+            fireChangement();
+            for (Ship ship : getOppositePlayerShips()) {
+                ship.registerHit(new Point(x, y));
+            }
+            return 0;  
+        } else {
+            fireChangement();
+            return 1;  
+        }
+    }
+
+    private List<Ship> getOppositePlayerShips() {
+        return currentPlayer.equals(player1) ? player2.getShips() : player1.getShips();
+    }
+
+    public boolean isOver() {
+        for (Ship ship : getOppositePlayerShips()) {
+            if (!ship.isSunk()) {
+                return false;
             }
         }
-        return 0; 
+        return true; 
+    }
+
+    public Player getWinner() {
+        return getCurrentPlayer();
+    }
+
+    public void changePlayer() {
+        this.currentPlayer = this.currentPlayer.equals(this.player1) ? this.player2 : this.player1;
+        fireChangement();
     }
 
     public boolean isHitValid(int x, int y) {
-        return x >= 0 && x < SIZE && y >= 0 && y < SIZE;
-    }
-    
-    public void changePlayer(){
-    	if(this.currentPlayer.equals(this.player1)){
-			this.currentPlayer = this.player2;		
-		}
-		else{
-			this.currentPlayer = this.player1;
-		}
-		fireChangement(); 
-    }
-    
-    public int fireShot(int x, int y, Grid grid){
-        Cell cell = grid.getGrid()[x][y];
-        if (cell.getClicked()) {
-            return 2;
+        if (x < 0 || x >= SIZE || y < 0 || y >= SIZE) {
+            return false; 
         }
-        cell.setClicked(true);
-        if (cell.getHasShip()) {
-            fireChangement();
-            return 0;
-        } else {
-            fireChangement(); 
-            return 1;
-        }
+
+        Cell cell = getOppositeGrid().getGrid()[x][y];
+        return !cell.getClicked();
     }
-    
-    public boolean isOver(){
-	MyIterator iter = this.getOppositeGrid().iterator();
-	while (iter.hasNext()){
-		Cell cell = iter.next();
-		if (cell.getHasShip() && !cell.getClicked()){
-			return false;
+
+	public int isPlacementValid(Ship ship) {
+		List<Point> positions = ship.getPos();
+		Grid grid = getCurrentGrid();
+		
+		if (ship.getDirection() == 0) { 
+		    if (positions.get(0).y + ship.getSize() > SIZE) {
+		        return 1; 
+		    }
+		} else if (ship.getDirection() == 1) { 
+		    if (positions.get(0).x + ship.getSize() > SIZE) {
+		        return 1;
+		    }
 		}
+
+		for (Point p : positions) {
+		    if (p.x < 0 || p.x >= SIZE || p.y < 0 || p.y >= SIZE) {
+		        return 1;  
+		    }
+
+		    if (grid.getGrid()[p.x][p.y].getHasShip()) {
+		        return 1;  
+		    }
+		}
+
+		return 0;
 	}
 
-    	/*for(int i=0;i<10;i++){
-    		for(int j=0;j<10;j++){
-    			if(this.getOppositeGrid().getGrid()[i][j].getHasShip()){
-    				if(!this.getOppositeGrid().getGrid()[i][j].getClicked())
-    					return false;
-    			}
-    		}
-    	}*/
-    	return true;
-    }
-    
-    public Player getWinner(){
-    	return getCurrentPlayer();
-    }
 }
 

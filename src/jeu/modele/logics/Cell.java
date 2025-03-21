@@ -10,11 +10,9 @@ public class Cell {
         this.hasShip = hasShip;
     }
 
-
     public boolean getClicked() {
         return this.clicked;
     }
-
 
     public void setClicked(boolean clicked) {
         this.clicked = clicked;
@@ -24,9 +22,7 @@ public class Cell {
         return this.hasShip;
     }
 
-
     public void setHasShip(boolean hasShip) {
         this.hasShip = hasShip;
     }
 }
-
