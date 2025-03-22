@@ -10,7 +10,7 @@ import jeu.modele.ships.*;
 
 public class Demo {
     public static void main(String[] args) {
-        System.out.println("Bienvenus dans le jeu Bataille Navale!");
+        System.out.println("Bienvenue dans le jeu Bataille Navale!");
 
         Scanner scanner = new Scanner(System.in);
 

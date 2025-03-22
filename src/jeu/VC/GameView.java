@@ -1,72 +1,73 @@
 package jeu.VC;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
 public class GameView extends JFrame {
-    private JButton[][] buttons;
-    private JLabel statusLabel;
-    private JButton shootButton;
-    private int shootX = -1;//aucune case encore selectionné
-    private int shootY = -1;
+    private JButton[][] playerGrid;
+    private JButton[][] computerGrid;
+    private JButton startButton;
 
     public GameView() {
         setTitle("Bataille Navale");
-        setSize(500, 500);
+        setSize(600, 600);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
 
-        JPanel boardPanel = new JPanel();
-        boardPanel.setLayout(new GridLayout(10, 10));
-        buttons = new JButton[10][10];
+        JPanel gridsPanel = new JPanel(new GridLayout(1, 2));
+        
+        playerGrid = createGrid();
+        computerGrid = createGrid();
+
+        gridsPanel.add(createGridPanel(playerGrid, "Votre grille"));
+        gridsPanel.add(createGridPanel(computerGrid, "Grille de l'ordinateur"));
+
+        startButton = new JButton("Démarrer la partie");
+
+        add(gridsPanel, BorderLayout.CENTER);
+        add(startButton, BorderLayout.SOUTH);
+    }
+
+    private JButton[][] createGrid() {
+        JButton[][] grid = new JButton[10][10];
         for (int i = 0; i < 10; i++) {
             for (int j = 0; j < 10; j++) {
-                buttons[i][j] = new JButton("~"); //tous les boutons initialisés à ~
-                buttons[i][j].setPreferredSize(new Dimension(40, 40));
-                final int x = i; 
-                final int y = j; 
-                buttons[i][j].addActionListener(e -> {
-                    // Mise à jour les coordonnées de la case sélectionnée
-                    shootX = x;
-                    shootY = y;
-                });
-                
-                boardPanel.add(buttons[i][j]);
-            
+                grid[i][j] = new JButton();
             }
         }
-
-        statusLabel = new JLabel("Tour du joueur humain");
-        add(statusLabel, BorderLayout.NORTH);
-        add(boardPanel, BorderLayout.CENTER);
-
-        // Bouton de tir
-        shootButton = new JButton("Tire");
-        add(shootButton, BorderLayout.SOUTH);
-
-        pack();
-        setVisible(true);
+        return grid;
     }
 
-    // mise à jour de l'affichage du bouton (pour représenter un tir manqué ou réussi)
-    public void updateButton(int x, int y, String text) {
-        buttons[x][y].setText(text);
+    private JPanel createGridPanel(JButton[][] grid, String title) {
+        JPanel panel = new JPanel(new GridLayout(10, 10));
+        panel.setBorder(BorderFactory.createTitledBorder(title));
+        for (int i = 0; i < 10; i++) {
+            for (int j = 0; j < 10; j++) {
+                panel.add(grid[i][j]);
+            }
+        }
+        return panel;
     }
 
-    public void setStatus(String status) {
-        statusLabel.setText(status);
+    public JButton[][] getPlayerGrid() {
+        return playerGrid;
     }
 
-    public void addShootButtonListener(ActionListener listener) {
-        shootButton.addActionListener(listener);
+    public JButton[][] getComputerGrid() {
+        return computerGrid;
     }
 
-    public int getShootX() {
-        return shootX;
+    public void addStartButtonListener(ActionListener listener) {
+        startButton.addActionListener(listener);
     }
 
-    public int getShootY() {
-        return shootY;
+    public void addGridButtonListener(ActionListener listener) {
+        for (int i = 0; i < 10; i++) {
+            for (int j = 0; j < 10; j++) {
+                computerGrid[i][j].addActionListener(listener);
+            }
+        }
     }
 }
 
