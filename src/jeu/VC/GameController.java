@@ -20,8 +20,8 @@ public class GameController {
 
     public GameController(GameView view) {
         this.view = view;
-        this.humanPlayer = new Human("Joueur", new java.util.Scanner(System.in));  
-        this.computerPlayer = new RandomPlayer("Ordinateur");
+        this.humanPlayer = new Human("Joueur", new java.util.Scanner(System.in)); 
+        this.computerPlayer = new RandomPlayer();
         this.game = new BatailleNavale(humanPlayer, computerPlayer);
 
         view.addStartButtonListener(new StartGameListener());

@@ -46,7 +46,7 @@ public class GameView extends JFrame {
             for (int j = 0; j < 10; j++) {
                 grid[i][j] = new JButton();
                 grid[i][j].setPreferredSize(new Dimension(40, 40));  // Taille des boutons
-                grid[i][j].setBackground(Color.CYAN); 
+                grid[i][j].setBackground(Color.CYAN);  // Couleur par défaut
             }
         }
         return grid;
