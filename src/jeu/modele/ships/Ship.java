@@ -1,12 +1,18 @@
 package jeu.modele.ships;
 
+import jeu.modele.logics.ShipIterator;
 import java.util.List;
 import java.util.ArrayList;
 import java.awt.Point;
 
+/**
+ * Classe abstraite représente un navire dans le jeu.
+ * Un navire a une taille, une position et une direction. Il peut être frappé et peut être coulé.
+ * La position d'un navire est définie par un ensemble de points (x, y) qui représentent les cases qu'il occupe.
+ */
 public abstract class Ship {
 
-	public String name;
+    public String name;
     public int size; 
     public List<Point> pos;  
     public List<Point> hit;  
@@ -14,6 +20,14 @@ public abstract class Ship {
     public int x; 
     public int y; 
 
+    /**
+     * Constructeur de la classe Ship.
+     * Initialise un navire avec une taille, une direction et un nom.
+     * 
+     * @param size La taille du navire (nombre de cases qu'il occupe)
+     * @param direction La direction du navire (0 pour vertical, 1 pour horizontal)
+     * @param name Le nom du navire
+     */
     public Ship(int size, int direction, String name) {
         this.size = size;
         this.direction = direction;
@@ -22,55 +36,107 @@ public abstract class Ship {
         this.name = name;
     }
 
+    /**
+     * Définit la position initiale du navire.
+     * En fonction de la direction, le navire occupe une série de cases.
+     * 
+     * @param x La coordonnée x de la position de départ
+     * @param y La coordonnée y de la position de départ
+     */
     public void setPosition(int x, int y) {
         this.x = x;
         this.y = y;
         this.pos.clear();
         
+        // Si la direction est 0, le navire est placé verticalement
         if (this.direction == 0) { 
             for (int i = 0; i < this.size; i++) {
-                if (this.x >= 0 && this.x < 10 && this.y + i >= 0 && this.y + i < 10) {
-                    this.pos.add(new Point(x, y + i));
-                }
+                this.pos.add(new Point(x, y + i));
             }
         } else { 
-            for (int i = 0; i < this.size; i++) {
-                if (this.x + i >= 0 && this.x + i < 10 && this.y >= 0 && this.y < 10) {
-                    this.pos.add(new Point(x + i, y));
-                }
+            // Si la direction est 1, le navire est placé horizontalement
+            for (int i = 0; i < this.size; i++) { 
+                this.pos.add(new Point(x + i, y)); 
             }
         }
     }
 
-	public void setDirection(int d){
-		this.direction = d;
-	}
-	
-	public int getDirection(){
-		return this.direction;
-	}
-	
-	public int getSize(){
-		return this.size;
-	}
+    /**
+     * Modifie la direction du navire.
+     * 
+     * @param d La nouvelle direction du navire (0 pour vertical, 1 pour horizontal)
+     */
+    public void setDirection(int d){
+        this.direction = d;
+    }
 
+    /**
+     * Retourne la direction actuelle du navire.
+     * 
+     * @return La direction du navire (0 pour vertical, 1 pour horizontal)
+     */
+    public int getDirection(){
+        return this.direction;
+    }
+
+    /**
+     * Retourne la taille du navire.
+     * 
+     * @return La taille du navire (nombre de cases qu'il occupe)
+     */
+    public int getSize(){
+        return this.size;
+    }
+
+    /**
+     * Retourne la liste des positions occupées par le navire.
+     * 
+     * @return La liste des positions du navire
+     */
     public List<Point> getPos() {
         return pos;
     }
 
+    /**
+     * Vérifie si le navire est coulé.
+     * Un navire est coulé lorsque toutes ses positions ont été touchées.
+     * 
+     * @return true si le navire est coulé, false sinon
+     */
     public boolean isSunk() {
         return hit.size() == size;
     }
 
-    public void registerHit(Point shot) {
-        if (pos.contains(shot) && !hit.contains(shot)) {
-            hit.add(shot);
-        }
-    }
+    /**
+     * Enregistre un coup porté au navire.
+     * Si la position du coup correspond à une des positions du navire et que cette position n'a pas déjà été touchée, 
+     * le coup est enregistré.
+     * 
+     * @param shot La position du coup (un objet Point représentant les coordonnées)
+     */
+	public void registerHit(Point shot) {
+		ShipIterator iterator = new ShipIterator(this.pos);
+		while (iterator.hasNext()) {
+		    Point p = iterator.next();
+		    if (p.equals(shot)) {
+		        if (!this.hit.contains(shot)) {
+		            this.hit.add(shot);
+		        }
+		        break;
+		    }
+		}
+	}
 
+
+    /**
+     * Retourne une chaîne de caractères représentant le navire.
+     * La chaîne contient le nom et la taille du navire.
+     * 
+     * @return Une chaîne représentant le navire
+     */
     @Override
     public String toString() {
-        return this.name+ " ---> taille " + this.size;
+        return this.name + " ---> taille " + this.size;
     }
 }
 

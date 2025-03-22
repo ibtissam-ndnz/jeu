@@ -20,25 +20,19 @@ public class RandomPlayer extends AbstractPlayer {
     }
 
     @Override
-    public void attack(BatailleNavale game) {
-        Point p = chooseMove();
+	public void attack(BatailleNavale game) {
+		Point p = chooseMove();
 
-        while (attackedPositions.contains(p)) {
-            p = chooseMove();
-        }
+		while (attackedPositions.contains(p)) {
+		    p = chooseMove();
+		}
 
-        int status = game.fireShot(p.x, p.y, game.getOppositeGrid());
+		int status = game.fireShot(p.x, p.y, game.getOppositeGrid());
+		handleAttackResult(status, game, p);  
 
-        if (status == 0) {
-            System.out.println("Touché!");
-            game.getOppositeGrid().getGrid()[p.x][p.y].setClicked(true);
-        } else if (status == 1) {
-            System.out.println("Touché-coulé!");
-            game.getOppositeGrid().getGrid()[p.x][p.y].setClicked(true);
-        }
+		attackedPositions.add(p);
+	}
 
-        attackedPositions.add(p);
-    }
 
     @Override
     public Point chooseMove() {

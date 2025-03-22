@@ -40,45 +40,70 @@ public class BatailleNavale extends AbstractModeleEcoutable {
         return this.currentPlayer.equals(this.player1) ? this.grid2 : this.grid1;
     }
 
-    public void placeShip(Ship ship) {
-        List<Point> pos = ship.getPos();
-        for (Point p : pos) {
-            this.getCurrentGrid().getGrid()[p.x][p.y].setHasShip(true);
-        }
-        fireChangement();
-    }
+	public void placeShip(Ship ship) {
+		ShipIterator iterator = new ShipIterator(ship.getPos());
+		while (iterator.hasNext()) {
+		    Point p = iterator.next();
+		    this.getCurrentGrid().getGrid()[p.x][p.y].setHasShip(true);
+		}
+		fireChangement();
+	}
 
-    public int fireShot(int x, int y, Grid grid) {
-        Cell cell = grid.getGrid()[x][y];
-        if (cell.getClicked()) {
-            return 2;  
-        }
-        cell.setClicked(true);
 
-        if (cell.getHasShip()) {
-            fireChangement();
-            for (Ship ship : getOppositePlayerShips()) {
-                ship.registerHit(new Point(x, y));
-            }
-            return 0;  
-        } else {
-            fireChangement();
-            return 1;  
-        }
-    }
+   public int fireShot(int x, int y, Grid grid) {
+		Cell cell = grid.getGrid()[x][y];
+		
+		if (cell.getClicked()) {
+		    return -1;  
+		}
+
+		cell.setClicked(true);
+
+		if (cell.getHasShip()) {
+		    fireChangement(); 
+		    
+		    for (Ship ship : getOppositePlayerShips()) {
+		        ship.registerHit(new Point(x, y));
+		    }
+
+		    if (isShipSunk(new Point(x, y), grid)) {
+		        return 2;  
+		    }
+		    return 0;  
+
+		} else {
+		    fireChangement();  
+		    return 1;  
+		}
+	}
+	
+	public boolean isShipSunk(Point p, Grid grid) {
+		ShipListIterator iterator = new ShipListIterator(getOppositePlayerShips());
+		while (iterator.hasNext()) {
+		    Ship ship = iterator.next();
+		    if (ship.getPos().contains(p)) {
+		        return ship.isSunk();
+		    }
+		}
+		return false;
+	}
+
+
 
     private List<Ship> getOppositePlayerShips() {
         return currentPlayer.equals(player1) ? player2.getShips() : player1.getShips();
     }
 
-    public boolean isOver() {
-        for (Ship ship : getOppositePlayerShips()) {
-            if (!ship.isSunk()) {
-                return false;
-            }
-        }
-        return true; 
-    }
+	public boolean isOver() {
+		ShipListIterator iterator = new ShipListIterator(getOppositePlayerShips());
+		while (iterator.hasNext()) {
+		    Ship ship = iterator.next();
+		    if (!ship.isSunk()) {
+		        return false;
+		    }
+		}
+		return true;
+	}
 
     public Player getWinner() {
         return getCurrentPlayer();
@@ -112,7 +137,9 @@ public class BatailleNavale extends AbstractModeleEcoutable {
 		    }
 		}
 
-		for (Point p : positions) {
+		ShipIterator iterator = new ShipIterator(positions);
+		while (iterator.hasNext()) {
+        	Point p = iterator.next();
 		    if (p.x < 0 || p.x >= SIZE || p.y < 0 || p.y >= SIZE) {
 		        return 1;  
 		    }

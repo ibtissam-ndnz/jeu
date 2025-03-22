@@ -47,5 +47,28 @@ public abstract class AbstractPlayer implements Player {
         ships.add(new Submarine(0, 3, 0));
         ships.add(new PatrolBoat(0, 4, 0));
     }
+    
+    protected void handleAttackResult(int status, BatailleNavale game, Point p) {
+        if (status == 0) {
+            System.out.println("Touché!");
+            game.getOppositeGrid().getGrid()[p.x][p.y].setClicked(true);
+            if (!game.isOver()) {
+                attack(game);
+            }
+        } else if (status == 1) {
+            System.out.println("Raté!");
+            game.getOppositeGrid().getGrid()[p.x][p.y].setClicked(true);
+        } else if (status == 2) {
+            System.out.println("Coulé!");
+            game.getOppositeGrid().getGrid()[p.x][p.y].setClicked(true);
+            if (!game.isOver()) {
+                attack(game);
+            }
+        } else {
+            System.out.println("Déjà choisi!");
+            attack(game); 
+        }
+    }
+
 }
 

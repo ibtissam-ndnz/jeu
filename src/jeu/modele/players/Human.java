@@ -11,47 +11,58 @@ public class Human extends AbstractPlayer {
     private Scanner scan;
 
     public Human(String name, Scanner scanner) {
-        super(name);  
+        super(name);
         this.scan = scanner;
     }
 
     @Override
     public void attack(BatailleNavale game) {
-        System.out.println("Choisissez un coup");
         Point p = chooseMove();
 
         while (!game.isHitValid(p.x, p.y)) {
-            System.out.println("Invalide! Choisissez un autre coup");
+            System.out.println("Coup invalide! Choisissez un autre tir.");
             p = chooseMove();
         }
 
         int status = game.fireShot(p.x, p.y, game.getOppositeGrid());
-
-        if (status == 0) {
-            System.out.println("Touché!");
-            game.getOppositeGrid().getGrid()[p.x][p.y].setClicked(true);
-            if (!game.isOver()) {
-                attack(game);
-            }
-        } else if (status == 1) {
-            System.out.println("Touché-coulé!");
-            game.getOppositeGrid().getGrid()[p.x][p.y].setClicked(true);
-        } else {
-            System.out.println("Déjà choisi!");
-            attack(game); 
-        }
+        handleAttackResult(status, game, p);
     }
 
     @Override
     public Point chooseMove() {
-        String input = this.scan.next().toUpperCase();
-        char columnChar = input.charAt(0);
-        int row = Integer.parseInt(input.substring(1));
+        Point p = null;
+        boolean valid = false;
 
-        int x = row - 1;
-        int y = columnChar - 'A';
+        while (!valid) {
+            System.out.println("Entrez vos coordonnées pour le tir (ex : A1, B3, C10) :");
+            String input = this.scan.next().toUpperCase();
 
-        return new Point(x, y);
+            if (input.length() < 2 || input.length() > 3) {
+                System.out.println("Format invalide! Utilisez le format A1, B3, C10.");
+                continue;
+            }
+
+            char columnChar = input.charAt(0);
+            int row = 0;
+
+            try {
+                row = Integer.parseInt(input.substring(1));
+            } catch (NumberFormatException e) {
+                System.out.println("Erreur: Le numéro de ligne est invalide. Veuillez entrer un numéro entre 1 et 10.");
+                continue;
+            }
+
+            if (columnChar < 'A' || columnChar > 'J' || row < 1 || row > 10) {
+                System.out.println("Coordonnées invalides! Assurez-vous que la lettre est entre A et J et que le numéro est entre 1 et 10.");
+            } else {
+                int x = row - 1; 
+                int y = columnChar - 'A'; 
+                p = new Point(x, y);
+                valid = true;
+            }
+        }
+
+        return p;
     }
 
     @Override
@@ -61,31 +72,57 @@ public class Human extends AbstractPlayer {
         }
 
         for (Ship ship : ships) {
-            System.out.println("Choisissez la direction pour le bateau " + ship + " (0 --> horizontale, 1 --> verticale)");
-            int d = this.scan.nextInt();
-            ship.setDirection(d);
-
+            int d = -1;
             while (d != 0 && d != 1) {
-                System.out.println("Direction invalide! Vous devez choisir entre 0 et 1.");
-                d = this.scan.nextInt();
-                ship.setDirection(d);
+                System.out.println("Choisissez la direction pour le bateau " + ship + " (0 --> horizontale, 1 --> verticale)");
+
+                try {
+                    d = this.scan.nextInt();
+
+                    if (d != 0 && d != 1) {
+                        throw new IllegalArgumentException("Erreur: Direction invalide! Vous devez choisir entre 0 et 1.");
+                    }
+
+                    ship.setDirection(d);
+
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage());
+                    this.scan.nextLine(); 
+                } catch (Exception e) {
+                    System.out.println("Erreur: Vous devez entrer un nombre entier (0 ou 1).");
+                    this.scan.nextLine(); 
+                }
             }
 
-            System.out.println("Choisissez les coordonnees pour le bateau " + ship.getClass().getSimpleName() + "(x, y)");
-            int x = this.scan.nextInt();
-            int y = this.scan.nextInt();
+            boolean validCoordinates = false;
+            int x = 0, y = 0;
 
-            ship.setPosition(x, y);
+            while (!validCoordinates) {
+                System.out.println("Choisissez les coordonnées pour le bateau " + ship + " (x, y)");
 
-            while (game.isPlacementValid(ship) != 0) {
-                if (game.isPlacementValid(ship) == 1)
-                    System.out.println("Coordonnees invalides ! Choisissez un autre coup.");
-                else
-                    System.out.println("Vous avez deja un bateau a ces coordonnees ! Choisissez un autre coup.");
+                try {
+                    x = this.scan.nextInt();
+                    y = this.scan.nextInt();
 
-                x = this.scan.nextInt();
-                y = this.scan.nextInt();
-                ship.setPosition(x, y);
+                    if (x < 0 || x >= 10 || y < 0 || y >= 10) {
+                        throw new IllegalArgumentException("Les coordonnées doivent être entre 0 et 9.");
+                    }
+
+                    ship.setPosition(x, y);
+
+                    if (game.isPlacementValid(ship) == 0) {
+                        validCoordinates = true;
+                    } else {
+                        if (game.isPlacementValid(ship) == 1)
+                            System.out.println("Coordonnées invalides ! Choisissez un autre coup.");
+                        else
+                            System.out.println("Vous avez déjà un bateau à ces coordonnées ! Choisissez un autre coup.");
+                    }
+
+                } catch (Exception e) {
+                    System.out.println("Erreur: Les coordonnées doivent être des entiers entre 1 et 9. Essayez encore.");
+                    this.scan.nextLine();
+                }
             }
 
             game.placeShip(ship);
