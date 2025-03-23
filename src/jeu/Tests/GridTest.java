@@ -1,4 +1,4 @@
-package jeu.Tests;
+package jeu.tests;
 
 import java.awt.Point;
 import java.util.List;

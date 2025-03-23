@@ -1,4 +1,4 @@
-package jeu.modele.logics;
+package jeu.modele.iterators;
 
 import jeu.modele.ships.Ship;
 import java.util.Iterator;
@@ -11,9 +11,6 @@ public class ShipListIterator implements Iterator<Ship> {
     public int index;
 
     public ShipListIterator(List<Ship> ships) {
-        if (ships == null) {
-            throw new IllegalArgumentException("list des ships pas de null");
-        }
         this.ships = ships;
         this.index = 0;
     }
@@ -26,7 +23,7 @@ public class ShipListIterator implements Iterator<Ship> {
     @Override
     public Ship next() {
         if (!hasNext()) {
-            throw new NoSuchElementException("il n y a pas des ships en ce moment pour iterater");
+            return null;
         }
         return ships.get(index++);
     }

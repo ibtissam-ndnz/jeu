@@ -1,4 +1,4 @@
-package jeu.Tests;
+package jeu.tests;
 
 import jeu.modele.players.Human;
 import jeu.modele.players.RandomPlayer;

@@ -1,7 +1,6 @@
-package jeu.Tests;
+package jeu.tests;
 
-import jeu.modele.logics.ShipIterator;
-import jeu.modele.logics.ShipListIterator;
+import jeu.modele.iterators.*;
 import jeu.modele.ships.Ship;
 import jeu.modele.ships.Destroyer;
 import java.awt.Point;

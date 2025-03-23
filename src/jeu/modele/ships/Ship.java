@@ -1,6 +1,6 @@
 package jeu.modele.ships;
 
-import jeu.modele.logics.ShipIterator;
+import jeu.modele.iterators.ShipIterator;
 import java.util.List;
 import java.util.ArrayList;
 import java.awt.Point;

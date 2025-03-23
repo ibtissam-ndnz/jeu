@@ -40,7 +40,7 @@ public abstract class AbstractPlayer implements Player {
     @Override
     public abstract void placeShips(BatailleNavale game);
     
-    protected void initialiseShips() {
+    public void initialiseShips() {
         ships.add(new Carrier(0, 0, 0));
         ships.add(new Battleship(0, 1, 0));
         ships.add(new Destroyer(0, 2, 0));
@@ -48,7 +48,7 @@ public abstract class AbstractPlayer implements Player {
         ships.add(new PatrolBoat(0, 4, 0));
     }
     
-    protected void handleAttackResult(int status, BatailleNavale game, Point p) {
+    public void handleAttackResult(int status, BatailleNavale game, Point p) {
         if (status == 0) {
             System.out.println("Touché!");
             game.getOppositeGrid().getGrid()[p.x][p.y].setClicked(true);

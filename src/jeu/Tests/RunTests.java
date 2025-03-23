@@ -1,4 +1,4 @@
-package jeu.Tests;
+package jeu.tests;
 
 
 public class RunTests{

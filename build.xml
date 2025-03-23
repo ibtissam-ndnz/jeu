@@ -5,9 +5,9 @@
     <property name="build.dir" value="build"/>
     <property name="bin.dir" value="bin"/>
     <property name="dist.dir" value="dist"/>
-    <property name="main.class" value="jeu.VC.MainSwing"/>
-    <property name="test.class" value="jeu.Tests.RunTests"/>
-    <property name="test.jar.name" value="Tests.jar"/>
+    <property name="main.class" value="jeu.MainSwing"/>
+    <property name="test.class" value="jeu.tests.RunTests"/>
+    <property name="test.jar.name" value="tests.jar"/>
 
     <target name="clean">
         <delete dir="${build.dir}"/>

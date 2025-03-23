@@ -1,5 +1,6 @@
 package jeu.modele.logics;
 
+import jeu.modele.iterators.*;
 import jeu.modele.ships.*;
 import jeu.modele.players.*;
 import java.util.List;

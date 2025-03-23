@@ -1,4 +1,4 @@
-package jeu.Tests;
+package jeu.tests;
 
 import jeu.modele.ships.Ship;
 import java.awt.Point;

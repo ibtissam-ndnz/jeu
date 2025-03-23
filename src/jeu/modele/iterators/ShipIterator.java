@@ -1,5 +1,4 @@
-package jeu.modele.logics;
-//ooo
+package jeu.modele.iterators;
 import java.awt.Point;
 import java.util.Iterator;
 import java.util.List;

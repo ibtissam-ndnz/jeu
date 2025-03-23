@@ -1,4 +1,4 @@
-package jeu.Tests;
+package jeu.tests;
 
 import jeu.modele.logics.BatailleNavale;
 import jeu.modele.players.Human;
