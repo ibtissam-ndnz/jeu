@@ -55,16 +55,19 @@ public abstract class AbstractPlayer implements Player {
             if (!game.isOver()) {
                 attack(game);
             }
-        } else if (status == 1) {
+        } 
+        else if (status == 1) {
             System.out.println("Raté!");
             game.getOppositeGrid().getGrid()[p.x][p.y].setClicked(true);
-        } else if (status == 2) {
+        } 
+        else if (status == 2) {
             System.out.println("Coulé!");
             game.getOppositeGrid().getGrid()[p.x][p.y].setClicked(true);
             if (!game.isOver()) {
                 attack(game);
             }
-        } else {
+        } 
+        else {
             System.out.println("Déjà choisi!");
             attack(game); 
         }

@@ -12,14 +12,11 @@ public class Orchestrator{
     }
 
     public void play() {
-        System.out.println(this.game.player1 + ", c'est à vous de choisir vos bateaux !");
+        System.out.println(this.game.getCurrentPlayer() + ", c'est à vous de choisir vos bateaux !");
         this.game.player1.placeShips(this.game);
-
         this.game.changePlayer();
-
-        System.out.println("C'est à " + this.game.player2 + " de choisir ses bateaux.");
+        System.out.println("C'est à " + this.game.getCurrentPlayer() + " de choisir les bateaux.");
         this.game.player2.placeShips(this.game);
-
         while (!game.isOver()) {
             game.changePlayer();
             System.out.println("C'est le tour de " + this.game.getCurrentPlayer());
@@ -29,7 +26,6 @@ public class Orchestrator{
             System.out.println(this.game.getOppositeGrid().shotGridToString());
             this.game.getCurrentPlayer().attack(this.game);
         }
-
         System.out.println("La partie est terminée ! Le gagnant est " + this.game.getWinner() + " !");
     }
 

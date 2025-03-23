@@ -8,7 +8,6 @@ import java.util.List;
 public interface Player{
     void attack(BatailleNavale game);
     void placeShips(BatailleNavale game);
-    String toString();
     List<Ship> getShips();
     void setShips(List<Ship> ships);
     Point chooseMove();

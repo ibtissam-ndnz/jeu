@@ -42,7 +42,6 @@ public class Grid {
      */
     public String shotGridToString() {
         StringBuilder s = new StringBuilder("   A B C D E F G H I J \n");
-
         for (int i = 0; i < SIZE; i++) {
             s.append(i + 1).append(i < 9 ? "  " : " ");
             for (int j = 0; j < SIZE; j++) {
@@ -61,7 +60,6 @@ public class Grid {
     @Override
     public String toString() {
         StringBuilder s = new StringBuilder("   A B C D E F G H I J \n");
-
         for (int i = 0; i < SIZE; i++) {
             s.append(i + 1).append(i < 9 ? "  " : " ");
             for (int j = 0; j < SIZE; j++) {

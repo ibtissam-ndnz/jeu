@@ -24,6 +24,42 @@ public class BatailleNavale extends AbstractModeleEcoutable {
         this.currentPlayer = player1;
     }
 
+	public Player getPlayer1(){
+		return this.player1;
+	}
+	
+	public void setPlayer1(Player player1){
+		this.player1 = player1;
+		fireChangement();
+	}
+
+	public Player getPlayer2(){
+		return this.player2;
+	}
+	
+	public void setPlayer2(Player player2){
+		this.player2 = player2;
+		fireChangement();
+	}
+	
+	public Grid getGrid1(){
+		return this.grid1;
+	}
+	
+	public void setGrid1(Grid grid1){
+		this.grid1 = grid1;
+		fireChangement();
+	}
+	
+	public Grid getGrid2(){
+		return this.grid2;
+	}
+	
+	public void setGrid2(Grid grid2){
+		this.grid2 = grid2;
+		fireChangement();
+	}
+	
     public Player getCurrentPlayer() {
         return this.currentPlayer;
     }
@@ -34,11 +70,17 @@ public class BatailleNavale extends AbstractModeleEcoutable {
     }
 
     public Grid getCurrentGrid() {
-        return this.currentPlayer.equals(this.player1) ? this.grid1 : this.grid2;
+    	if (this.currentPlayer.equals(this.player1)){
+    		return this.grid1;
+    	}
+        return this.grid2;
     }
 
     public Grid getOppositeGrid() {
-        return this.currentPlayer.equals(this.player1) ? this.grid2 : this.grid1;
+        if (this.currentPlayer.equals(this.player1)){
+    		return this.grid2;
+    	}
+        return this.grid1;
     }
 
 	public void placeShip(Ship ship) {
@@ -53,26 +95,21 @@ public class BatailleNavale extends AbstractModeleEcoutable {
 
    public int fireShot(int x, int y, Grid grid) {
 		Cell cell = grid.getGrid()[x][y];
-		
 		if (cell.getClicked()) {
 		    return -1;  
 		}
-
 		cell.setClicked(true);
-
 		if (cell.getHasShip()) {
 		    fireChangement(); 
-		    
 		    for (Ship ship : getOppositePlayerShips()) {
 		        ship.registerHit(new Point(x, y));
 		    }
-
 		    if (isShipSunk(new Point(x, y), grid)) {
 		        return 2;  
 		    }
-		    return 0;  
-
-		} else {
+		    return 0; 
+		} 
+		else {
 		    fireChangement();  
 		    return 1;  
 		}
@@ -89,10 +126,11 @@ public class BatailleNavale extends AbstractModeleEcoutable {
 		return false;
 	}
 
-
-
     private List<Ship> getOppositePlayerShips() {
-        return currentPlayer.equals(player1) ? player2.getShips() : player1.getShips();
+    	if (currentPlayer.equals(player1)){
+    		return player2.getShips();
+    	}
+        return player1.getShips();
     }
 
 	public boolean isOver() {
@@ -107,11 +145,19 @@ public class BatailleNavale extends AbstractModeleEcoutable {
 	}
 
     public Player getWinner() {
-        return getCurrentPlayer();
+        if (isOver()) {
+            return this.currentPlayer;
+        }
+        return null;
     }
 
     public void changePlayer() {
-        this.currentPlayer = this.currentPlayer.equals(this.player1) ? this.player2 : this.player1;
+    	if(this.currentPlayer.equals(this.player1)){
+    		this.currentPlayer = this.player2;
+    	}
+    	else {
+    		this.currentPlayer = this.player1;
+    	}
         fireChangement();
     }
 
@@ -119,7 +165,6 @@ public class BatailleNavale extends AbstractModeleEcoutable {
         if (x < 0 || x >= SIZE || y < 0 || y >= SIZE) {
             return false; 
         }
-
         Cell cell = getOppositeGrid().getGrid()[x][y];
         return !cell.getClicked();
     }
@@ -127,7 +172,6 @@ public class BatailleNavale extends AbstractModeleEcoutable {
 	public int isPlacementValid(Ship ship) {
 		List<Point> positions = ship.getPos();
 		Grid grid = getCurrentGrid();
-		
 		if (ship.getDirection() == 0) { 
 		    if (positions.get(0).y + ship.getSize() > SIZE) {
 		        return 1; 
@@ -137,21 +181,17 @@ public class BatailleNavale extends AbstractModeleEcoutable {
 		        return 1;
 		    }
 		}
-
 		ShipIterator iterator = new ShipIterator(positions);
 		while (iterator.hasNext()) {
         	Point p = iterator.next();
 		    if (p.x < 0 || p.x >= SIZE || p.y < 0 || p.y >= SIZE) {
 		        return 1;  
 		    }
-
 		    if (grid.getGrid()[p.x][p.y].getHasShip()) {
 		        return 1;  
 		    }
 		}
-
 		return 0;
 	}
-
 }
 

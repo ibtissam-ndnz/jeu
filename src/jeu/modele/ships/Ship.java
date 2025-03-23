@@ -35,6 +35,15 @@ public abstract class Ship {
         this.hit = new ArrayList<>();
         this.name = name;
     }
+    
+    /**
+     * Retourne la liste des positions occupées par le navire.
+     * 
+     * @return La liste des positions du navire
+     */
+    public List<Point> getPos() {
+        return this.pos;
+    }
 
     /**
      * Définit la position initiale du navire.
@@ -47,18 +56,25 @@ public abstract class Ship {
         this.x = x;
         this.y = y;
         this.pos.clear();
-        
-        // Si la direction est 0, le navire est placé verticalement
         if (this.direction == 0) { 
             for (int i = 0; i < this.size; i++) {
                 this.pos.add(new Point(x, y + i));
             }
-        } else { 
-            // Si la direction est 1, le navire est placé horizontalement
+        } 
+        else { 
             for (int i = 0; i < this.size; i++) { 
                 this.pos.add(new Point(x + i, y)); 
             }
         }
+    }
+
+	/**
+     * Retourne la direction actuelle du navire.
+     * 
+     * @return La direction du navire (0 pour vertical, 1 pour horizontal)
+     */
+    public int getDirection(){
+        return this.direction;
     }
 
     /**
@@ -71,15 +87,6 @@ public abstract class Ship {
     }
 
     /**
-     * Retourne la direction actuelle du navire.
-     * 
-     * @return La direction du navire (0 pour vertical, 1 pour horizontal)
-     */
-    public int getDirection(){
-        return this.direction;
-    }
-
-    /**
      * Retourne la taille du navire.
      * 
      * @return La taille du navire (nombre de cases qu'il occupe)
@@ -87,15 +94,16 @@ public abstract class Ship {
     public int getSize(){
         return this.size;
     }
-
+    
     /**
-     * Retourne la liste des positions occupées par le navire.
+     * Modifie la taille du navire.
      * 
-     * @return La liste des positions du navire
+     * @param size La nouvelle taille du navire 
      */
-    public List<Point> getPos() {
-        return pos;
+    public void setSize(int size){
+    	this.size = size;
     }
+
 
     /**
      * Vérifie si le navire est coulé.

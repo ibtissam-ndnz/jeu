@@ -10,29 +10,22 @@ import java.util.Random;
 
 public class RandomPlayer extends AbstractPlayer {
 
-    private Set<Point> attackedPositions;
     private Random random;
 
     public RandomPlayer() {
         super("Joueur aléatoire");
-        this.attackedPositions = new HashSet<>();
         this.random = new Random();
     }
 
     @Override
 	public void attack(BatailleNavale game) {
 		Point p = chooseMove();
-
-		while (attackedPositions.contains(p)) {
+		while (!game.isHitValid(p.x,p.y)) {
 		    p = chooseMove();
 		}
-
 		int status = game.fireShot(p.x, p.y, game.getOppositeGrid());
-		handleAttackResult(status, game, p);  
-
-		attackedPositions.add(p);
+		handleAttackResult(status, game, p); 
 	}
-
 
     @Override
     public Point chooseMove() {
@@ -46,7 +39,6 @@ public class RandomPlayer extends AbstractPlayer {
        	if (ships.isEmpty()) {
             initialiseShips();
         }
-
         for (Ship ship : ships) {
             boolean placed = false;
             while (!placed) {
@@ -54,9 +46,7 @@ public class RandomPlayer extends AbstractPlayer {
                 int y = random.nextInt(10);
                 int direction = random.nextInt(2);
                 ship.setPosition(x, y);
-
                 ship.setDirection(direction);
-
                 if (game.isPlacementValid(ship) == 0) {
                     game.placeShip(ship);
                     placed = true;
