@@ -38,13 +38,13 @@ public class Demo {
 
         Player opponent;
 
-        if (choice == 0) {
+        if (choice == 0) {//jouer contre un ami
             System.out.print("Veuillez entrer le nom du deuxième joueur: ");
             String playerName2 = scanner.nextLine();
             System.out.println("Vous jouez contre un ami !");
             Player human2 = new Human(playerName2, scanner);
             opponent = human2;
-        } else {
+        } else {//jouer contre l'ordinateur
             System.out.println("Vous jouez contre l'ordinateur !");
             opponent = new RandomPlayer();
         }
