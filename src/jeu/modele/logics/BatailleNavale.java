@@ -14,35 +14,17 @@ import jeu.util.*;
  */
 public class BatailleNavale extends AbstractModeleEcoutable {
 
-    /**
-     * Taille du grille de jeu (10x10)
-     */
-    public static final int SIZE = 10;
+    public static final int SIZE = 10;//Taille du grille de jeu (10x10)
 
-    /**
-     * Joueur 1 
-     */
-    public Player player1;
+    public Player player1;//Joueur 1 
 
-    /**
-     * Joueur 2 
-     */
-    public Player player2;
+    public Player player2;//Joueur 2 
 
-    /**
-     * Grille du joueur 1
-     */
-    public Grid grid1;
+    public Grid grid1;//Grille du joueur 1
 
-    /**
-     * Grille du joueur 2
-     */
-    public Grid grid2;
+    public Grid grid2;//Grille du joueur 2
 
-    /**
-     * Le joueur courant
-     */
-    public Player currentPlayer;
+    public Player currentPlayer;//Le joueur courant
 
     /**
      * Constructeur de la classe BatailleNavale.

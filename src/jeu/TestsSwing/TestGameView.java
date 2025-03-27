@@ -4,7 +4,6 @@ import jeu.controleur.GameController;
 import jeu.vue.GameView;
 public class TestGameView {
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
             jeu.vue.GameView view = new jeu.vue.GameView();
             view.setVisible(true);
             // Vérifie si la fenêtre s'affiche
@@ -19,7 +18,6 @@ public class TestGameView {
             } else {
                 System.out.println(" Erreur : Bouton Start manquant.");
             }
-        });
     }
 }
 

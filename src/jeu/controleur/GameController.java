@@ -8,22 +8,32 @@ import javax.swing.*;
 import java.awt.event.*;
 import java.awt.*;
 import java.util.Scanner;
+/**
+  * Classe représentant le contrôleur du jeu.
+  * Elle sert de contrôleur principal qui gère les interactions entre la vue (GameView) et le modèle de jeu 
+  * (BatailleNavale). Cette classe gère la création des joueurs, la configuration du jeu (placement des navires), 
+  * la gestion des tours de chaque joueur, et la communication des actions à la vue.
+  */
 
 public class GameController {
     private GameView v;
     private BatailleNavale g;
     private Human p1;
     private Player p2;
-    private boolean comp;
-    private Player currPl;
-    private int index = 0;
-    private int dir = 0;
-
+    private boolean comp;// Si l'option ordinateur est activée
+    private Player currPl;// Joueur courant
+    private int index = 0; // Index du navire à placer
+    private int dir = 0;// Direction actuelle du navire (0 = Horizontal, 1 = Vertical)
+/**
+  * Constructeur de la classe qui initialise la vue et démarre la configuration
+  */ 
     public GameController(GameView v) {
         this.v = v;
         initStart();
     }
-
+/**
+  * Initialisation du bouton "Start" pour commencer une nouvelle partie
+  */
     private void initStart() {
         v.getStartBtn().addActionListener(e -> {
             comp = v.isCompSelected();
@@ -52,7 +62,9 @@ public class GameController {
             initPlace();
         });
     }
-
+/**
+  * Initialisation des événements de placement des navires
+  */ 
     private void initPlace() {
         v.addPlaceListener(new ActionListener() {
             @Override
@@ -78,14 +90,18 @@ public class GameController {
             }
         });
     }
-
+/**
+  * Classe interne pour représenter une position dans la grille
+  */    
     private class CPos {
         int x, y;
         CPos(int xx, int yy) {
 		x=xx; y=yy; 
 	}
     }
-
+/**
+  * Trouve la position d'un bouton dans la grille de placement
+  */    
     private CPos findPlace(JButton b) {
         JButton[][] arr = v.getPlaceG();
         for (int r = 0; r < 10; r++){
@@ -97,7 +113,9 @@ public class GameController {
         }
         return null;
     }
-
+/**
+  * Affiche un message de placement avec le joueur courant et l'orientation des navires
+  */    
     private void setPlaceMsg() {
         String nm = currPl.toString();
         String o;
@@ -108,7 +126,9 @@ public class GameController {
         }
         v.getPlaceMsg().setText(nm + ", placez vos bateaux. Orientation: " + o);
     }
-
+/**
+  * Place un navire à la position spécifiée et vérifie sa validité
+  */ 
     private void placeShip(int x, int y) {
         if (index >= currPl.getShips().size()) return;
         Ship s = currPl.getShips().get(index);
@@ -145,7 +165,9 @@ public class GameController {
             v.getPlaceMsg().setText("Placement invalide. Réessayez.");
         }
     }
-
+/**
+  * Réinitialise les couleurs de la grille de placement
+  */
     private void resetPlace() {
         for (int r = 0; r < 10; r++){
             for (int c = 0; c < 10; c++){
@@ -153,7 +175,9 @@ public class GameController {
             }
         }
     }
-
+/**
+  * Initialisation des événements de jeu après le placement des navires
+  */    
     private void initGame() {
         v.addRightListener(new ActionListener() {
             @Override
@@ -183,7 +207,9 @@ public class GameController {
         updEnable();
         v.getGameMsg().setText("C'est à " + g.getCurrentPlayer() + " de jouer.");
     }
-
+/**
+  * Trouve la position du bouton "droit" sur la grille
+  */
     private CPos findRight(JButton b) {
         JButton[][] arr = v.getRightG();
         for (int r = 0; r < 10; r++){
@@ -195,7 +221,9 @@ public class GameController {
         }
         return null;
     }
-
+/**
+  * Trouve la position du bouton "gauche" sur la grille
+  */ 
     private CPos findLeft(JButton b) {
         JButton[][] arr = v.getLeftG();
         for (int r = 0; r < 10; r++){
@@ -207,7 +235,9 @@ public class GameController {
         }
         return null;
     }
-
+/**
+  * Méthode d'attaque pour un joueur humain
+  */    
     private void humanAtk(int x, int y, Player who, boolean rightSide) {
         if (!g.isHitValid(x, y)) {
             v.getGameMsg().setText("Déjà cliqué! Réessayez.");
@@ -236,7 +266,9 @@ public class GameController {
             updEnable();
         }
     }
-
+/**
+  * Attaque réalisée par l'ordinateur
+  */ 
     private void compAtk() {
         enLeft(false);
         enRight(false);
@@ -268,7 +300,9 @@ public class GameController {
             t.start();
         }
     }
-
+/**
+  * Colorie la case sur la grille de droite après l'attaque
+  */    
     private void colorRight(int x, int y, int r) {
         if (r == 0 || r == 2) {
             v.setRightColor(x, y, Color.RED);
@@ -276,7 +310,9 @@ public class GameController {
             v.setRightColor(x, y, Color.GREEN);
         }
     }
-
+/**
+  * Colorie la case sur la grille de gauche après l'attaque
+  */
     private void colorLeft(int x, int y, int r) {
         if (r == 0 || r == 2) {
             v.setLeftColor(x, y, Color.RED);
@@ -284,7 +320,9 @@ public class GameController {
             v.setLeftColor(x, y, Color.GREEN);
         }
     }
-
+/**
+  * Vérifie si la partie est terminée
+  */    
     private boolean isOver() {
         if (g.isOver()) {
             String w = g.getWinner().toString();
@@ -294,7 +332,9 @@ public class GameController {
         }
         return false;
     }
-
+/**
+  * Met à jour l'état des boutons pour activer/désactiver l'attaque
+  */ 
     private void updEnable() {
         if (g.isOver()) {
             disAll();
@@ -319,7 +359,9 @@ public class GameController {
             }
         }
     }
-
+/**
+  * Active/désactive les boutons à gauche
+  */
     private void enLeft(boolean b) {
         JButton[][] arr = v.getLeftG();
         for (int r = 0; r < 10; r++){
@@ -328,7 +370,9 @@ public class GameController {
             }
         }
     }
-
+/**
+  * Active/désactive les boutons à droite
+  */
     private void enRight(boolean b) {
         JButton[][] arr = v.getRightG();
         for (int r = 0; r < 10; r++){
@@ -337,7 +381,9 @@ public class GameController {
             }
         }
     }
-
+/**
+  * Désactive tous les boutons
+  */
     private void disAll() {
         enLeft(false);
         enRight(false);
