@@ -75,7 +75,7 @@ public abstract class AbstractPlayer implements Player {
     /**
      * Méthode qui initialise les navires du joueur.
      */
-    protected void initialiseShips() {
+    public void initialiseShips() {
         ships.add(new Carrier(0, 0, 0));
         ships.add(new Battleship(0, 1, 0));
         ships.add(new Destroyer(0, 2, 0));

@@ -10,7 +10,11 @@
 \usepackage{parskip} 
 
 \title{Bataille Navale}
-\author{tunz}
+\author{Mehmet Tuna Ozkalkanli \and
+	Andrea Gjoreska \and
+	Mila Bucevska \and
+	Ibtissame Zindine
+	}
 
 \begin{document}
 
@@ -109,6 +113,14 @@ Les navires sont représentés par la classe abstraite Ship et les classes qui e
 Les joueurs sont implémentés via une interface Player, avec deux types principaux : Human et RandomPlayer. Tous deux héritent d'AbstractPlayer. Le joueur Human interagit avec la console pour placer les navires et choisir les coordonnées d'attaque. Le joueur aléatoire recherche des cellules aléatoires libres ou hors des limites du terrain. Chaque joueur implémente la méthode attack(), qui gère ses tours, et chooseMove(), qui sélectionne le tir suivant.
 
 \newpage
+\subsection{Iterators}
+\label{sec:Iterators}
+
+Nous avons implémenté l'un des patrons de conception—en l'occurrence, le patron Iterator. Nous avons créé deux classes d'itérateurs : ShipIterator et ShipListIterator. La classe ShipIterator nous permet de parcourir la liste des positions d’un navire (une List<Point>), tandis que ShipListIterator est utilisée pour itérer sur une liste de navires (une List<Ship>). Chacune de ces classes implémente l'interface Iterator et définit les méthodes hasNext() et next() pour offrir un accès contrôlé aux collections.
+
+Par exemple, dans la méthode placeShip, nous utilisons le ShipIterator pour parcourir chaque position d’un navire et marquer les cellules correspondantes sur la grille comme occupées. Dans un autre cas, la méthode isOver fait appel à ShipListIterator pour vérifier l’ensemble des navires adverses afin de déterminer si tous ont été coulés, ce qui indique la fin de la partie.
+
+Ces itérateurs nous ont permis d’éviter la répétition de la logique de boucle dans différentes parties du code. En encapsulant cette logique dans des classes dédiées, nous avons rendu le code plus lisible, plus facile à maintenir et à modifier, tout en garantissant une modularité et une réutilisabilité 
 
 \section{Vue}
 \label{sec:vue}
@@ -120,7 +132,7 @@ La classe GameView est responsable de tout ce qui concerne les graphismes. Nous 
 
 Le contrôleur de jeu fait le lien entre la vue et le modèle, comme prévu par la logique MVC. Il est composé d'écouteurs et indique au modèle ce qu'il doit faire. Il commence par lire les noms des joueurs, créer un adversaire et initialiser l'instance de jeu BatailleNavale. Il écoute ensuite le placement des navires. Une fois les navires des deux joueurs placés, il passe à la phase de jeu principale, où il écoute les clics sur la grille adverse et les attaques. Le contrôleur vérifie également la validité d'un mouvement et, si c'est le cas, demande la mise à jour des couleurs. Nous avons géré le tour de l'ordinateur en ajoutant un léger délai à ses mouvements. Il gère également l'activation/désactivation des boutons de la grille selon le tour de l'ordinateur, et vérifie après chaque mouvement si la partie est terminée.
 
-\newpage
+
 
 \section{Tests}
 \label{sec:tests}
@@ -129,6 +141,8 @@ Nous avons réalisé les tests dans deux packages distincts : un pour le swing 
 \vspace{1em}
 
 Nous n'avons obtenu aucun résultat négatif lors de ces tests.
+
+\newpage
 \section{Répartition du travail}
 \label{sec:distrubution}
 
@@ -164,8 +178,17 @@ Nous n'avons obtenu aucun résultat négatif lors de ces tests.
                 Rapport (LateX) et ANT &  Tuna &  \\
                 \hline
             \end{tabular}
-    \caption{Répartition du travail}
 \end{table}
+
+\section{Conclusion}
+\label{sec:conclusion}
+Ce projet de Bataille Navale nous a permis d’appliquer de manière concrète le modèle MVC, tout en développant un jeu fonctionnel et interactif. Grâce à une organisation rigoureuse des packages et une répartition efficace des tâches, nous avons pu structurer notre code de manière claire et modulaire.
+
+Nous avons rencontré plusieurs défis, notamment dans l’implémentation des règles du jeu, la gestion des événements en Swing et l’optimisation du déroulement des parties contre l’IA. Cependant, ces difficultés nous ont permis d’acquérir une meilleure maîtrise de la programmation en Java, ainsi que des bonnes pratiques en conception logicielle.
+
+Les tests réalisés ont confirmé la stabilité et la cohérence de notre implémentation, garantissant ainsi une expérience de jeu fluide et sans erreurs majeures. De plus, l’utilisation de Swing nous a permis de créer une interface utilisateur intuitive et réactive.
+
+En conclusion, ce projet a été une excellente occasion d’approfondir nos compétences en Java tout en réalisant un jeu classique mais toujours aussi captivant. 
 
 
 \end{document}

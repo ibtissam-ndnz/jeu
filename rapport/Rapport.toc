@@ -6,7 +6,9 @@
 \contentsline {section}{\numberline {3}Modèle}{4}{}%
 \contentsline {subsection}{\numberline {3.1}Organisation du Modèle}{4}{}%
 \contentsline {subsection}{\numberline {3.2}Algorithme principal}{5}{}%
+\contentsline {subsection}{\numberline {3.3}Iterators}{6}{}%
 \contentsline {section}{\numberline {4}Vue}{6}{}%
-\contentsline {section}{\numberline {5}Controleur}{6}{}%
+\contentsline {section}{\numberline {5}Controleur}{7}{}%
 \contentsline {section}{\numberline {6}Tests}{7}{}%
-\contentsline {section}{\numberline {7}Répartition du travail}{7}{}%
+\contentsline {section}{\numberline {7}Répartition du travail}{8}{}%
+\contentsline {section}{\numberline {8}Conclusion}{8}{}%

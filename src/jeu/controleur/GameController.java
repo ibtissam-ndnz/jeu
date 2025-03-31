@@ -16,14 +16,14 @@ import java.util.Scanner;
   */
 
 public class GameController {
-    private GameView v;
-    private BatailleNavale g;
-    private Human p1;
-    private Player p2;
-    private boolean comp;// Si l'option ordinateur est activée
-    private Player currPl;// Joueur courant
-    private int index = 0; // Index du navire à placer
-    private int dir = 0;// Direction actuelle du navire (0 = Horizontal, 1 = Vertical)
+    public GameView v;
+    public BatailleNavale g;
+    public Human p1;
+    public Player p2;
+    public boolean comp;// Si l'option ordinateur est activée
+    public Player currPl;// Joueur courant
+    public int index = 0; // Index du navire à placer
+    public int dir = 0;// Direction actuelle du navire (0 = Horizontal, 1 = Vertical)
 /**
   * Constructeur de la classe qui initialise la vue et démarre la configuration
   */ 

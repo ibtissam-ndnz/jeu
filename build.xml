@@ -5,6 +5,7 @@
     <property name="build.dir" value="build"/>
     <property name="bin.dir" value="bin"/>
     <property name="dist.dir" value="dist"/>
+    <property name="doc.dir" value="doc"/>
     <property name="main.class" value="jeu.MainSwing"/>
     <property name="test.class" value="jeu.tests.RunTests"/>
     <property name="test.jar.name" value="tests.jar"/>
@@ -13,6 +14,7 @@
         <delete dir="${build.dir}"/>
         <delete dir="${bin.dir}"/>
         <delete dir="${dist.dir}"/>
+        <delete dir="${doc.dir}"/>
     </target>
 
     <target name="compile">
@@ -38,6 +40,11 @@
         </java>
     </target>
 
+    <target name="javadoc">
+        <mkdir dir="${doc.dir}"/>
+        <javadoc sourcepath="${src.dir}" destdir="${doc.dir}" author="true" version="true" use="true" windowtitle="Bataille Navale API"/>
+    </target>
+
     <target name="test-jar" depends="compile">
         <mkdir dir="${dist.dir}"/>
         <jar destfile="${dist.dir}/${test.jar.name}" basedir="${build.dir}"/>
@@ -51,5 +58,6 @@
         </java>
     </target>
 
-    <target name="all" depends="clean, jar, run-tests"/>
+    <target name="all" depends="clean, jar, javadoc, run-tests"/>
 </project>
+
