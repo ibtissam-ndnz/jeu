@@ -1,0 +1,194 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{lipsum}
+\usepackage{parskip} 
+
+\title{Bataille Navale}
+\author{Mehmet Tuna Ozkalkanli \and
+	Andrea Gjoreska \and
+	Mila Bucevska \and
+	Ibtissame Zindine
+	}
+
+\begin{document}
+
+\maketitle
+
+\newpage
+\tableofcontents
+
+\newpage
+\section{Introduction}
+\label{sec:introduction}
+
+\subsection{Présentation du jeu}
+\label{sec:presentationjeu}
+Bataille Navale est un jeu qui se joue entre deux joueurs sur deux grilles distinctes. Chaque joueur dispose de cinq navires de tailles différentes. Le premier à trouver les coordonnées de tous les navires adverses et à les couler remporte la partie.
+
+\subsection{Présentation du projet}
+\label{sec:presentationprojet}
+Dans notre projet, nous souhaitions une approche simple. Nous souhaitions deux grilles distinctes (une pour le joueur et une pour l'adversaire) et deux modes de jeu (contre l'ordinateur et contre un autre humain). Nous savions également qu'il était nécessaire d'utiliser le modèle MVC pour clarifier le projet.
+
+Pour y parvenir, nous avons séparé nos codes dans différents packages.
+
+\begin{description}[style=nextline, itemsep=0.3em]    
+    \item[modele:] contient les composants logiques et les modèles utilisés dans le jeu (comme le sous-package « Ship »).
+    \item[vue:] contient les classes de swing qui seront affichées.
+    \item[controleur:] contient les comportements des boutons dans les fichiers swing de « vue ».
+    \item[util:] contient les classes abstraites utilisées dans « modele ».
+\end{description}
+
+\vspace{2em}
+
+Organiser les « packages » de cette manière nous a non seulement aidé à mettre en œuvre MVC, mais nous a également aidé à répartir la charge de travail plus efficacement ; permettant aux membres du groupe de travailler sur des « packages » distincts.
+
+\newpage
+
+\section{Organisation des « Paquets »}
+\label{sec:paquets}
+\begin{figure}[ht]
+    \begin{center}
+        \begin{tikzpicture}
+            \node(jeu) at (0, 0) {jeu};
+            \node(controleur) at (-6, -3) {controleur};
+            \node(modele) at (-3, -3) {modele};
+            \node(tests) at (0, -3) {tests};
+            \node(util) at (3, -3) {util};
+            \node(vue) at (6, -3) {vue};
+
+            \node(iterators) at (-6, -6) {iterators};
+            \node(logics) at (-3, -6) {logics};
+            \node(players) at (0, -6) {players};
+            \node(plays) at (3, -6) {plays};
+            \node(ships) at (6, -6) {ships};
+
+            \draw [->] (jeu) -- (controleur);
+            \draw [->] (jeu) -- (modele);
+            \draw [->] (jeu) -- (tests);
+            \draw [->] (jeu) -- (util);
+            \draw [->] (jeu) -- (vue);
+
+            \draw [->] (modele) -- (iterators);
+            \draw [->] (modele) -- (logics);
+            \draw [->] (modele) -- (players);
+            \draw [->] (modele) -- (plays);
+            \draw [->] (modele) -- (ships);
+
+        \end {tikzpicture}
+        \caption{Organisation des « Paquets »}
+    \end{center}
+\end{figure} 
+
+\section{Modèle}
+\label{sec:modele}
+
+\subsection{Organisation du Modèle}
+\label{sec:orgmodele}
+
+Notre objectif était de garder le projet aussi clair et organisé que possible afin de faciliter le travail sur les sous-packages. Nous avons divisé le « modèle » en cinq sous-packages : itérateurs, logiques, joueurs, jeux et navires. Chacun avait des rôles spécifiques, et nous avons veillé à ne pas les complexifier excessivement.
+
+\newpage
+
+\subsection{Algorithme principal}
+\label{sec:Algorithme principal}
+
+Le jeu est initialisé sur deux grilles de 10x10, une pour chaque joueur. Chaque grille est composée d'objets Cell, qui contrôlent si une cellule a été touchée et si elle contient un navire. Les règles générales sont gérées par la classe BatailleNavale, qui fait office de classe principale du projet. Elle gère les joueurs, leurs grilles, le joueur actif, et gère tout, du placement des navires à la vérification de la fin de la partie.
+
+\vspace{1em}
+
+Dans BatailleNavale, lorsqu'un joueur tire, la fonction fireShot() est appelée pour obtenir le résultat. Elle vérifie d'abord si la cellule sélectionnée a déjà été cliquée. Dans le cas contraire, elle vérifie si un navire s'y trouve. Si une partie du navire est touchée, la fonction registerHit() de la classe Ship est appelée, puis la fonction isShipSunk() vérifie si le navire est entièrement coulé. Une fois le déplacement et les contrôles terminés, la fonction isOver() est appelée pour vérifier s'il reste des navires à l'adversaire. Une fois les déplacements terminés, la fonction fireChangement() est appelée, ce qui met à jour le « Swing ». La méthode changePlayer() permet de répartir les joueurs.
+
+\vspace{1em}
+
+Les navires sont représentés par la classe abstraite Ship et les classes qui en héritent (cuirassé, destroyer, etc.). Chaque navire possède un nom, une taille, une direction et la liste de ses cellules occupées. Lorsqu'un navire est placé, ses coordonnées sont calculées à partir de sa taille et de sa direction. La méthode isPlacementValid() vérifie qu'un navire ne sort pas des limites du terrain et n'occupe pas une cellule déjà occupée. Le placement est géré par un ShipIterator qui parcourt les cellules.
+
+\vspace{1em}
+
+Les joueurs sont implémentés via une interface Player, avec deux types principaux : Human et RandomPlayer. Tous deux héritent d'AbstractPlayer. Le joueur Human interagit avec la console pour placer les navires et choisir les coordonnées d'attaque. Le joueur aléatoire recherche des cellules aléatoires libres ou hors des limites du terrain. Chaque joueur implémente la méthode attack(), qui gère ses tours, et chooseMove(), qui sélectionne le tir suivant.
+
+\newpage
+\subsection{Iterators}
+\label{sec:Iterators}
+
+Nous avons implémenté l'un des patrons de conception—en l'occurrence, le patron Iterator. Nous avons créé deux classes d'itérateurs : ShipIterator et ShipListIterator. La classe ShipIterator nous permet de parcourir la liste des positions d’un navire (une List<Point>), tandis que ShipListIterator est utilisée pour itérer sur une liste de navires (une List<Ship>). Chacune de ces classes implémente l'interface Iterator et définit les méthodes hasNext() et next() pour offrir un accès contrôlé aux collections.
+
+Par exemple, dans la méthode placeShip, nous utilisons le ShipIterator pour parcourir chaque position d’un navire et marquer les cellules correspondantes sur la grille comme occupées. Dans un autre cas, la méthode isOver fait appel à ShipListIterator pour vérifier l’ensemble des navires adverses afin de déterminer si tous ont été coulés, ce qui indique la fin de la partie.
+
+Ces itérateurs nous ont permis d’éviter la répétition de la logique de boucle dans différentes parties du code. En encapsulant cette logique dans des classes dédiées, nous avons rendu le code plus lisible, plus facile à maintenir et à modifier, tout en garantissant une modularité et une réutilisabilité 
+
+\section{Vue}
+\label{sec:vue}
+
+La classe GameView est responsable de tout ce qui concerne les graphismes. Nous avons créé différents écrans pour le menu de démarrage, le placement des vaisseaux et le jeu principal. Nous avons utilisé CardLayout pour cela, ce qui nous a permis de passer facilement d'un panneau à l'autre. L'interface comprend des champs de texte pour les noms des joueurs, des boutons permettant de choisir entre adversaires humains et IA, et deux grilles de boutons de 10x10 pour représenter le plateau de chaque joueur. Pendant le placement des vaisseaux, les joueurs peuvent cliquer sur une cellule pour placer leurs vaisseaux et choisir entre horizontal et vertical à l'aide d'un bouton. Après le démarrage, les boutons des cellules réagissent aux clics et mettent à jour leurs couleurs en fonction des résultats (touché, raté ou coulé). Nous avons également utilisé EcouteurModele : la vue écoute les mises à jour du modèle et se repeint en cas de modification du modèle.
+
+\section{Controleur}
+\label{sec:controleur}
+
+Le contrôleur de jeu fait le lien entre la vue et le modèle, comme prévu par la logique MVC. Il est composé d'écouteurs et indique au modèle ce qu'il doit faire. Il commence par lire les noms des joueurs, créer un adversaire et initialiser l'instance de jeu BatailleNavale. Il écoute ensuite le placement des navires. Une fois les navires des deux joueurs placés, il passe à la phase de jeu principale, où il écoute les clics sur la grille adverse et les attaques. Le contrôleur vérifie également la validité d'un mouvement et, si c'est le cas, demande la mise à jour des couleurs. Nous avons géré le tour de l'ordinateur en ajoutant un léger délai à ses mouvements. Il gère également l'activation/désactivation des boutons de la grille selon le tour de l'ordinateur, et vérifie après chaque mouvement si la partie est terminée.
+
+
+
+\section{Tests}
+\label{sec:tests}
+Nous avons réalisé les tests dans deux packages distincts : un pour le swing et un pour le modèle. Le package « swing » teste les fonctionnalités de base du swing dans Vue et Controleur. L'autre package teste l'ensemble du modèle. Lors des tests, nous avons principalement utilisé la commande assert et du Java de base pour simuler une partie fictive. Cette partie fictive vérifie si le jeu est correctement initialisé, si les tours sont correctement gérés, si les règles sont correctement appliquées, etc. Ce package vérifie également s'il y a des problèmes avec la grille (placements hors limites, mauvais placements).
+
+\vspace{1em}
+
+Nous n'avons obtenu aucun résultat négatif lors de ces tests.
+
+\newpage
+\section{Répartition du travail}
+\label{sec:distrubution}
+
+
+\begin{table}[ht]
+        \hspace*{1.7cm}
+            \begin{tabular}{|l|l|l|}
+                \hline
+                Nom du package & Contributeur principal & Aides \\
+                \hline
+                modele/iterators & Mila &  \\
+                \hline
+                modele/logics & Andrea & Tuna \\
+                \hline
+                modele/players & Andrea &  \\
+                \hline
+                modele/plays & Andrea &  \\
+                \hline
+                modele/ships & Tuna & Andrea \\
+                \hline
+                tests & Tuna &  \\
+                \hline
+                testsswing &  Ibtissame &  \\
+                \hline
+                util &  Andrea &  \\
+                \hline
+                vue & Ibtissame  &  Mila \\
+                \hline
+                controleur &  Mila & Ibtissame \\
+                \hline
+                commentaires &  Ibtissame &  \\
+                \hline
+                Rapport (LateX) et ANT &  Tuna &  \\
+                \hline
+            \end{tabular}
+\end{table}
+
+\section{Conclusion}
+\label{sec:conclusion}
+Ce projet de Bataille Navale nous a permis d’appliquer de manière concrète le modèle MVC, tout en développant un jeu fonctionnel et interactif. Grâce à une organisation rigoureuse des packages et une répartition efficace des tâches, nous avons pu structurer notre code de manière claire et modulaire.
+
+Nous avons rencontré plusieurs défis, notamment dans l’implémentation des règles du jeu, la gestion des événements en Swing et l’optimisation du déroulement des parties contre l’IA. Cependant, ces difficultés nous ont permis d’acquérir une meilleure maîtrise de la programmation en Java, ainsi que des bonnes pratiques en conception logicielle.
+
+Les tests réalisés ont confirmé la stabilité et la cohérence de notre implémentation, garantissant ainsi une expérience de jeu fluide et sans erreurs majeures. De plus, l’utilisation de Swing nous a permis de créer une interface utilisateur intuitive et réactive.
+
+En conclusion, ce projet a été une excellente occasion d’approfondir nos compétences en Java tout en réalisant un jeu classique mais toujours aussi captivant. 
+
+
+\end{document}
