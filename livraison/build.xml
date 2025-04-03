@@ -40,6 +40,10 @@
         </java>
     </target>
 
+    <target name="run-jar" depends="jar">
+        <java jar="${dist.dir}/BatailleNavale.jar" fork="true"/>
+    </target>
+
     <target name="javadoc">
         <mkdir dir="${doc.dir}"/>
         <javadoc sourcepath="${src.dir}" destdir="${doc.dir}" author="true" version="true" use="true" windowtitle="Bataille Navale API"/>
