@@ -1,4 +1,4 @@
-package jeu.TestsSwing;
+package jeu.testsSwing;
 import jeu.controleur.GameController;
 import jeu.vue.GameView;
 import javax.swing.*;

@@ -9,8 +9,8 @@ import java.util.List;
  */
 public class ShipListIterator implements Iterator<Ship> {
     
-    public List<Ship> ships;  // Liste des navires
-    public int index;         // Index actuel dans la liste des navires
+    public List<Ship> ships;  
+    public int index;         
 
     /**
      * Constructeur de l'itérateur pour une liste de navires.
@@ -28,7 +28,7 @@ public class ShipListIterator implements Iterator<Ship> {
      */
     @Override
     public boolean hasNext() {
-        return index < ships.size();  // Vérifie si l'index est encore dans les limites de la liste des navires
+        return index < ships.size();  
     }
 
     /**
@@ -38,9 +38,9 @@ public class ShipListIterator implements Iterator<Ship> {
     @Override
     public Ship next() {
         if (!hasNext()) {
-            return null;  //retourne null si aucun navire n'est disponible
+            return null;  
         }
-        return ships.get(index++);  // Récupère le navire et incrémente l'index
+        return ships.get(index++); 
     }
 }
 

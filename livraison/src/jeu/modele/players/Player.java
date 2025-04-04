@@ -1,9 +1,11 @@
 package jeu.modele.players;
+
 import jeu.modele.logics.*;
 import jeu.modele.ships.*;
 import java.util.Scanner;
 import java.awt.Point;
 import java.util.List;
+
 /**
  * Interface représentant un joueur dans le jeu de bataille navale.
  * Définit les actions qu'un joueur peut effectuer, telles que l'attaque,

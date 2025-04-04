@@ -14,17 +14,12 @@ import jeu.util.*;
  */
 public class BatailleNavale extends AbstractModeleEcoutable {
 
-    public static final int SIZE = 10;//Taille du grille de jeu (10x10)
-
-    public Player player1;//Joueur 1 
-
-    public Player player2;//Joueur 2 
-
-    public Grid grid1;//Grille du joueur 1
-
-    public Grid grid2;//Grille du joueur 2
-
-    public Player currentPlayer;//Le joueur courant
+    public static final int SIZE = 10;
+    public Player player1;
+    public Player player2;
+    public Grid grid1;
+    public Grid grid2;
+    public Player currentPlayer;
 
     /**
      * Constructeur de la classe BatailleNavale.
@@ -176,22 +171,22 @@ public class BatailleNavale extends AbstractModeleEcoutable {
     public int fireShot(int x, int y, Grid grid) {
         Cell cell = grid.getGrid()[x][y];
         if (cell.getClicked()) {
-            return -1;  // La case a déjà été cliquée
+            return -1;  
         }
         cell.setClicked(true);
         if (cell.getHasShip()) {
-            fireChangement();  // Changement d'état
+            fireChangement(); 
             for (Ship ship : getOppositePlayerShips()) {
                 ship.registerHit(new Point(x, y));
             }
             if (isShipSunk(new Point(x, y), grid)) {
-                return 2;  // Navire coulé
+                return 2;  
             }
-            return 0;  // Tir sur un navire
+            return 0;  
         } 
         else {
-            fireChangement();  // Changement d'état
-            return 1;  // Tir dans l'eau
+            fireChangement();  
+            return 1; 
         }
     }
 
@@ -214,6 +209,8 @@ public class BatailleNavale extends AbstractModeleEcoutable {
     }
 
     /**
+     * Retourne la liste des navires de l'adversaire
+     *
      * @return La liste des navires de l'adversaire.
      */
     private List<Ship> getOppositePlayerShips() {
@@ -236,10 +233,12 @@ public class BatailleNavale extends AbstractModeleEcoutable {
                 return false;
             }
         }
-        return true;  // La partie est terminée
+        return true;  
     }
 
     /**
+     * Retourne le gagnant du jeu, si le jeu est fini.
+     *
      * @return Le joueur gagnant si la partie est terminée, sinon null.
      */
     public Player getWinner() {
@@ -270,10 +269,10 @@ public class BatailleNavale extends AbstractModeleEcoutable {
      */
     public boolean isHitValid(int x, int y) {
         if (x < 0 || x >= SIZE || y < 0 || y >= SIZE) {
-            return false;  // Coordonnées hors limites
+            return false; 
         }
         Cell cell = getOppositeGrid().getGrid()[x][y];
-        return !cell.getClicked();  // La case n'a pas été touchée
+        return !cell.getClicked();  
     }
 
     /**
@@ -285,26 +284,26 @@ public class BatailleNavale extends AbstractModeleEcoutable {
     public int isPlacementValid(Ship ship) {
         List<Point> positions = ship.getPos();
         Grid grid = getCurrentGrid();
-        if (ship.getDirection() == 0) {  // Direction horizontale
+        if (ship.getDirection() == 0) {  
             if (positions.get(0).y + ship.getSize() > SIZE) {
-                return 1;  // Placement hors limite
+                return 1;  
             }
-        } else if (ship.getDirection() == 1) {  // Direction verticale
+        } else if (ship.getDirection() == 1) {  
             if (positions.get(0).x + ship.getSize() > SIZE) {
-                return 1;  // Placement hors limite
+                return 1;  
             }
         }
         ShipIterator iterator = new ShipIterator(positions);
         while (iterator.hasNext()) {
             Point p = iterator.next();
             if (p.x < 0 || p.x >= SIZE || p.y < 0 || p.y >= SIZE) {
-                return 1;  // Position hors de la grille
+                return 1;  
             }
             if (grid.getGrid()[p.x][p.y].getHasShip()) {
-                return 1;  // La case est déjà occupée par un navire
+                return 1;  
             }
         }
-        return 0;  // Placement valide
+        return 0;  
     }
 }
 

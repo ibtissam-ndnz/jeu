@@ -1,7 +1,7 @@
 package jeu.modele.logics;
 
 /**
- * La classe {@code Cell} représente une case dans la grille de jeu de la bataille navale.
+ * Cette classe représente une case dans la grille de jeu de la bataille navale.
  * Elle garde une trace de deux informations :
  * - Si la case a été touchée ou non.
  * - Si un bateau est présent sur cette case.
@@ -15,7 +15,7 @@ public class Cell {
     private boolean hasShip; // Indique si la case contient un bateau
 
     /**
-     * Constructeur de la classe {@code Cell}.
+     * Constructeur de la classe .
      * Initialise une case avec son état de clic et la présence d'un bateau.
      * 
      * @param clicked État initial de la case : si elle a été cliquée (true) ou non (false).
@@ -29,7 +29,7 @@ public class Cell {
     /**
      * Retourne l'état de la case : si elle a été cliquée ou non.
      * 
-     * @return {@code true} si la case a été cliquée, {@code false} sinon.
+     * @return true si la case a été cliquée, false sinon.
      */
     public boolean getClicked() {
         return this.clicked;
@@ -38,7 +38,7 @@ public class Cell {
     /**
      * Modifie l'état de la case, pour indiquer si elle a été cliquée ou non.
      * 
-     * @param clicked Le nouvel état de la case : {@code true} si elle est cliquée, {@code false} sinon.
+     * @param clicked Le nouvel état de la case : true si elle est cliquée, false sinon.
      */
     public void setClicked(boolean clicked) {
         this.clicked = clicked;
@@ -47,7 +47,7 @@ public class Cell {
     /**
      * Retourne l'état de la case : si elle contient un bateau ou non.
      * 
-     * @return {@code true} si la case contient un bateau, {@code false} sinon.
+     * @return true si la case contient un bateau, false sinon.
      */
     public boolean getHasShip() {
         return this.hasShip;
@@ -56,7 +56,7 @@ public class Cell {
     /**
      * Modifie l'état de la case pour indiquer si elle contient un bateau ou non.
      * 
-     * @param hasShip Le nouvel état de la case : {@code true} si elle contient un bateau, {@code false} sinon.
+     * @param hasShip Le nouvel état de la case : true si elle contient un bateau, false sinon.
      */
     public void setHasShip(boolean hasShip) {
         this.hasShip = hasShip;

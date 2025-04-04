@@ -12,8 +12,8 @@ import jeu.modele.logics.BatailleNavale;
  */
 public abstract class AbstractPlayer implements Player {
 
-    protected List<Ship> ships;  // Liste des navires du joueur
-    protected String name;       // Nom du joueur
+    protected List<Ship> ships;  
+    protected String name;       
 
     /**
      * Constructeur d'un joueur avec un nom.

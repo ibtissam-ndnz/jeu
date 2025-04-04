@@ -10,8 +10,8 @@ import java.util.List;
  */
 public class ShipIterator implements Iterator<Point> {
     
-    public List<Point> positions;  // Liste des positions du navire (chaque position est un Point)
-    public int index;              // Index actuel dans la liste des positions
+    public List<Point> positions;  
+    public int index;              
 
     /**
      * Constructeur de l'itérateur pour un navire donné.
@@ -28,7 +28,7 @@ public class ShipIterator implements Iterator<Point> {
      */
     @Override
     public boolean hasNext() {
-        return index < positions.size();  // Vérifie si l'index est encore dans les limites de la liste
+        return index < positions.size();  
     }
 
     /**
@@ -38,7 +38,7 @@ public class ShipIterator implements Iterator<Point> {
      */
     @Override
     public Point next() {
-        return positions.get(index++);  // Récupère la position et incrémente l'index
+        return positions.get(index++);  
     }
 }
 

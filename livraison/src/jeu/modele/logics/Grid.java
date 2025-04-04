@@ -4,7 +4,7 @@ import jeu.modele.ships.Ship;
 import java.awt.Point;
 
 /**
- * La classe {@code Grid} représente la grille de jeu de la bataille navale.
+ * La classe représente la grille de jeu de la bataille navale.
  * Elle contient un tableau de cases (Cell) et permet de gérer l'état de la grille,
  * l'affichage des tirs et la gestion des bateaux.
  * 
