@@ -7,9 +7,11 @@ import java.awt.event.ItemEvent;
 import java.awt.event.ActionListener;
 import jeu.util.EcouteurModele;
 import jeu.modele.logics.BatailleNavale;
+
 /**
- * La classe GameView représente la vue graphique du jeu de Bataille Navale. Elle est responsable de l'affichage 
- * des différentes étapes du jeu : l'écran de démarrage, l'écran de placement des navires, et l'écran de jeu. 
+ * La classe GameView représente la vue graphique du jeu de Bataille Navale. 
+ * Elle est responsable de l'affichage des différentes étapes du jeu : 
+ * l'écran de démarrage, l'écran de placement des navires, et l'écran de jeu.
  */
 public class GameView extends JFrame implements EcouteurModele {
 
@@ -30,22 +32,23 @@ public class GameView extends JFrame implements EcouteurModele {
     private JLabel gameMsg; 
     
     /**
-     * Constructeur de la classe GameView
+     * Constructeur de la classe GameView.
      */
     public GameView() {
         setTitle("Bataille Navale"); 
         setSize(900, 700);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); 
         setLocationRelativeTo(null); 
-        cLay = new CardLayout(); // Initialisation du layout pour la gestion des vues
-        mainP = new JPanel(cLay); // Initialisation du panel principal avec le layout CardLayout
-        initStart(); // Initialisation de l'écran de démarrage
-        initPlace(); // Initialisation de l'écran de placement des bateaux
-        initGame(); // Initialisation de l'écran de jeu
-        add(mainP); // Ajout du panel principal à la fenêtre
+        cLay = new CardLayout(); 
+        mainP = new JPanel(cLay); 
+        initStart(); 
+        initPlace(); 
+        initGame(); 
+        add(mainP); 
     }
+
     /**
-     * Initialisation de l'écran de démarrage
+     * Initialise l'écran de démarrage du jeu.
      */
     private void initStart() {
         JPanel panel = new JPanel(new GridBagLayout()); 
@@ -91,11 +94,11 @@ public class GameView extends JFrame implements EcouteurModele {
         gbc.gridwidth = 2;
         panel.add(startBtn, gbc);
 
-        // Écouteurs pour masquer ou afficher le champ de nom 2
+        // Écouteurs pour cacher/afficher le champ de nom du joueur 2
         compRad.addItemListener(new ItemListener() {
             public void itemStateChanged(ItemEvent e) {
                 if (compRad.isSelected()) {
-                    name2Field.setVisible(false); // Cache le champ du joueur 2 si l'adversaire est l'ordinateur
+                    name2Field.setVisible(false); 
                     name2.setVisible(false);
                 }
             }
@@ -103,7 +106,7 @@ public class GameView extends JFrame implements EcouteurModele {
         humRad.addItemListener(new ItemListener() {
             public void itemStateChanged(ItemEvent e) {
                 if (humRad.isSelected()) {
-                    name2Field.setVisible(true); // Affiche le champ du joueur 2 si l'adversaire est un humain
+                    name2Field.setVisible(true); 
                     name2.setVisible(true);
                 }
             }
@@ -112,12 +115,15 @@ public class GameView extends JFrame implements EcouteurModele {
         mainP.add(panel, "start");
     }
 
-    // Initialisation de l'écran de placement des bateaux
+    /**
+     * Initialise l'écran de placement des bateaux.
+     */
     private void initPlace() {
         placeP = new JPanel(new BorderLayout()); 
         placeMsg = new JLabel("Placez bateaux. Orientation: Horizontal", SwingConstants.CENTER);
         placeMsg.setFont(new Font("Arial", Font.PLAIN, 16));
         placeP.add(placeMsg, BorderLayout.NORTH); 
+
         JPanel gridP = new JPanel(new GridLayout(11, 11)); 
         placeG = new JButton[10][10]; 
         for (int r = 0; r < 11; r++) {
@@ -144,15 +150,18 @@ public class GameView extends JFrame implements EcouteurModele {
         mainP.add(placeP, "placement");
     }
 
-    // Initialisation de l'écran de jeu
+    /**
+     * Initialise l'écran principal du jeu.
+     */
     private void initGame() {
         gameP = new JPanel(new BorderLayout()); 
         gameMsg = new JLabel("La partie commence !", SwingConstants.CENTER);
         gameMsg.setFont(new Font("Arial", Font.BOLD, 16));
         gameP.add(gameMsg, BorderLayout.NORTH); 
+
         JPanel gridsP = new JPanel(new GridLayout(1, 2)); 
 
-        // Initialisation de la grille du joueur 1 (gauche)
+        // Grille du joueur 1 (gauche)
         JPanel leftPan = new JPanel(new GridLayout(11, 11));
         leftG = new JButton[10][10]; 
         for (int r = 0; r < 11; r++) {
@@ -175,7 +184,7 @@ public class GameView extends JFrame implements EcouteurModele {
         }
         leftPan.setBorder(BorderFactory.createTitledBorder("Grille1")); 
 
-        // Initialisation de la grille du joueur 2 (droite)
+        // Grille du joueur 2 (droite)
         JPanel rightPan = new JPanel(new GridLayout(11, 11)); 
         rightG = new JButton[10][10]; 
         for (int r = 0; r < 11; r++) {
@@ -203,64 +212,81 @@ public class GameView extends JFrame implements EcouteurModele {
         gameP.add(gridsP, BorderLayout.CENTER); 
         mainP.add(gameP, "game");
     }
+
     /**
-     * Méthodes pour naviguer entre les écrans (start, placement, game)
+     * Affiche l'écran de démarrage.
      */
     public void showStartScreen() {
         cLay.show(mainP, "start");
     }
 
+    /**
+     * Affiche l'écran de placement des bateaux.
+     */
     public void showPlacementScreen() {
         cLay.show(mainP, "placement");
     }
 
+    /**
+     * Affiche l'écran de jeu.
+     */
     public void showGameScreen() {
         cLay.show(mainP, "game");
     }
-    /**
-     * Méthodes pour accéder aux différents éléments de la vue
-     */
+
+    /** @return le bouton de démarrage */
     public JButton getStartBtn() {
         return startBtn;
     }
 
+    /** @return true si le mode ordinateur est sélectionné */
     public boolean isCompSelected() {
         return compRad.isSelected();
     }
-    
+
+    /** @return le nom du joueur 1 */
     public String getName1() {
         return name1Field.getText().trim();
     }
 
+    /** @return le nom du joueur 2 */
     public String getName2() {
         return name2Field.getText().trim();
     }
 
+    /** @return la grille de placement */
     public JButton[][] getPlaceG() {
         return placeG;
     }
 
+    /** @return le bouton de changement d'orientation */
     public JButton getOrientBtn() {
         return orientBtn;
     }
 
+    /** @return le label de message de placement */
     public JLabel getPlaceMsg() {
         return placeMsg;
     }
 
+    /** @return la grille de gauche (joueur 1) */
     public JButton[][] getLeftG() {
         return leftG;
     }
 
+    /** @return la grille de droite (joueur 2) */
     public JButton[][] getRightG() {
         return rightG;
     }
 
+    /** @return le message de la partie */
     public JLabel getGameMsg() {
         return gameMsg;
     }
+
     /**
-     * Méthodes pour ajouter des listeners aux boutons
+     * Ajoute un listener aux boutons de la grille de placement.
+     * @param a l'action à écouter
      */
     public void addPlaceListener(ActionListener a) {
         for (int r = 0; r < 10; r++) {
@@ -270,6 +296,10 @@ public class GameView extends JFrame implements EcouteurModele {
         }
     }
 
+    /**
+     * Ajoute un listener aux boutons de la grille de droite.
+     * @param a l'action à écouter
+     */
     public void addRightListener(ActionListener a) {
         for (int r = 0; r < 10; r++) {
             for (int c = 0; c < 10; c++) {
@@ -278,6 +308,10 @@ public class GameView extends JFrame implements EcouteurModele {
         }
     }
 
+    /**
+     * Ajoute un listener aux boutons de la grille de gauche.
+     * @param a l'action à écouter
+     */
     public void addLeftListener(ActionListener a) {
         for (int r = 0; r < 10; r++) {
             for (int c = 0; c < 10; c++) {
@@ -285,27 +319,45 @@ public class GameView extends JFrame implements EcouteurModele {
             }
         }
     }
+
     /**
-     * Méthodes pour changer la couleur des boutons dans les grilles
+     * Change la couleur d'un bouton dans la grille de placement.
+     * @param x ligne
+     * @param y colonne
+     * @param col couleur à appliquer
      */
     public void setPlaceColor(int x, int y, Color col) {
         placeG[x][y].setBackground(col);
     }
 
+    /**
+     * Change la couleur d'un bouton dans la grille de gauche.
+     * @param x ligne
+     * @param y colonne
+     * @param col couleur à appliquer
+     */
     public void setLeftColor(int x, int y, Color col) {
         leftG[x][y].setBackground(col);
     }
 
+    /**
+     * Change la couleur d'un bouton dans la grille de droite.
+     * @param x ligne
+     * @param y colonne
+     * @param col couleur à appliquer
+     */
     public void setRightColor(int x, int y, Color col) {
         rightG[x][y].setBackground(col);
     }
+
     /**
-     * Méthode appelée lors d'une mise à jour du modèle
+     * Méthode appelée lorsque le modèle est mis à jour.
+     * @param source le modèle mis à jour
      */
     @Override
     public void modeleMisAJour(Object source) {
         if (source instanceof BatailleNavale) {
-            repaint(); // Redessine la vue
+            repaint(); 
         }
     }
 }

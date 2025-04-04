@@ -1,4 +1,5 @@
 package jeu;
+
 import jeu.vue.GameView;
 import jeu.controleur.GameController;
 

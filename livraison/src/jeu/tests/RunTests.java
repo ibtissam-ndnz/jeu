@@ -1,6 +1,5 @@
 package jeu.tests;
 
-
 public class RunTests{
     public static void main(String[] args){
         GridTest.runTests();

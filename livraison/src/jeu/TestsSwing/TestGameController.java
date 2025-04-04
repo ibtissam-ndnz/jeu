@@ -1,7 +1,9 @@
 package jeu.testsSwing;
+
 import jeu.controleur.GameController;
 import jeu.vue.GameView;
 import javax.swing.*;
+
 public class TestGameController {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {

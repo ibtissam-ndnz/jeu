@@ -1,7 +1,9 @@
 package jeu.testsSwing;
+
 import jeu.controleur.GameController;
 import jeu.vue.GameView;
 import javax.swing.*;
+
 public class TestShipsPlacement {
     public static void main(String[] args) {
             GameView view = new GameView();

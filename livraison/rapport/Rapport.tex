@@ -8,7 +8,9 @@
 \usepackage{listings}
 \usepackage{lipsum}
 \usepackage{parskip} 
-
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsmath}
 \title{Bataille Navale}
 \author{Mehmet Tuna Ozkalkanli \and
 	Andrea Gjoreska \and
@@ -113,10 +115,64 @@ Les navires sont représentés par la classe abstraite Ship et les classes qui e
 Les joueurs sont implémentés via une interface Player, avec deux types principaux : Human et RandomPlayer. Tous deux héritent d'AbstractPlayer. Le joueur Human interagit avec la console pour placer les navires et choisir les coordonnées d'attaque. Le joueur aléatoire recherche des cellules aléatoires libres ou hors des limites du terrain. Chaque joueur implémente la méthode attack(), qui gère ses tours, et chooseMove(), qui sélectionne le tir suivant.
 
 \newpage
+
+
+\section*{Algorithme du joueur aléatoire (\texttt{RandomPlayer})}
+
+\begin{algorithm}
+\caption{Placement des navires aléatoire}
+\begin{algorithmic}[1]
+\Procedure{placeShips}{game}
+    \If{la liste des navires est vide}
+        \State Initialiser les navires
+    \EndIf
+    \For{chaque navire dans la liste des navires}
+        \State placed $\gets$ \textbf{false}
+        \While{not placed}
+            \State $x \gets$ entier aléatoire entre 0 et 9
+            \State $y \gets$ entier aléatoire entre 0 et 9
+            \State direction $\gets$ 0 ou 1 aléatoire
+            \State Positionner le navire à $(x, y)$ avec la direction choisie
+            \If{le placement est valide}
+                \State Placer le navire sur la grille
+                \State placed $\gets$ \textbf{true}
+            \EndIf
+        \EndWhile
+    \EndFor
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}
+\caption{Choix d’un coup aléatoire}
+\begin{algorithmic}[1]
+\Function{chooseMove}{}
+    \State $x \gets$ entier aléatoire entre 0 et 9
+    \State $y \gets$ entier aléatoire entre 0 et 9
+    \State \Return point $(x, y)$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}
+\caption{Attaque aléatoire sur l’adversaire}
+\begin{algorithmic}[1]
+\Procedure{attack}{game}
+    \State $p \gets$ \Call{chooseMove}{}
+    \While{le coup $p$ est invalide}
+        \State $p \gets$ \Call{chooseMove}{}
+    \EndWhile
+    \State $status \gets$ tirer sur $p$ dans la grille de l'adversaire
+    \State Traiter le résultat de l'attaque
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\newpage
+
 \subsection{Iterators}
 \label{sec:Iterators}
-
-Nous avons implémenté l'un des patrons de conception—en l'occurrence, le patron Iterator. Nous avons créé deux classes d'itérateurs : ShipIterator et ShipListIterator. La classe ShipIterator nous permet de parcourir la liste des positions d’un navire (une List<Point>), tandis que ShipListIterator est utilisée pour itérer sur une liste de navires (une List<Ship>). Chacune de ces classes implémente l'interface Iterator et définit les méthodes hasNext() et next() pour offrir un accès contrôlé aux collections.
+Nous avons implémenté l'un des patrons de conception—en l'occurrence, le patron Iterator. Nous avons créé deux classes d'itérateurs : ShipIterator et ShipListIterator. La classe ShipIterator nous permet de parcourir la liste des positions d’un navire (List<Point>), tandis que ShipListIterator est utilisée pour itérer sur une liste de navires (List<Ship>). Chacune de ces classes implémente l'interface Iterator et définit les méthodes hasNext() et next() pour offrir un accès contrôlé aux collections.
 
 Par exemple, dans la méthode placeShip, nous utilisons le ShipIterator pour parcourir chaque position d’un navire et marquer les cellules correspondantes sur la grille comme occupées. Dans un autre cas, la méthode isOver fait appel à ShipListIterator pour vérifier l’ensemble des navires adverses afin de déterminer si tous ont été coulés, ce qui indique la fin de la partie.
 
@@ -132,8 +188,27 @@ La classe GameView est responsable de tout ce qui concerne les graphismes. Nous 
 
 Le contrôleur de jeu fait le lien entre la vue et le modèle, comme prévu par la logique MVC. Il est composé d'écouteurs et indique au modèle ce qu'il doit faire. Il commence par lire les noms des joueurs, créer un adversaire et initialiser l'instance de jeu BatailleNavale. Il écoute ensuite le placement des navires. Une fois les navires des deux joueurs placés, il passe à la phase de jeu principale, où il écoute les clics sur la grille adverse et les attaques. Le contrôleur vérifie également la validité d'un mouvement et, si c'est le cas, demande la mise à jour des couleurs. Nous avons géré le tour de l'ordinateur en ajoutant un léger délai à ses mouvements. Il gère également l'activation/désactivation des boutons de la grille selon le tour de l'ordinateur, et vérifie après chaque mouvement si la partie est terminée.
 
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{menu.png}
+    \caption{Menu}
+    \label{fig:menu}
+\end{figure}
 
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{selection.png}
+    \caption{Selection des navires}
+    \label{fig:selection}
+\end{figure}
 
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{grid.png}
+    \caption{Illustration du jeu}
+    \label{fig:gridpic}
+\end{figure}
+\newpage
 \section{Tests}
 \label{sec:tests}
 Nous avons réalisé les tests dans deux packages distincts : un pour le swing et un pour le modèle. Le package « swing » teste les fonctionnalités de base du swing dans Vue et Controleur. L'autre package teste l'ensemble du modèle. Lors des tests, nous avons principalement utilisé la commande assert et du Java de base pour simuler une partie fictive. Cette partie fictive vérifie si le jeu est correctement initialisé, si les tours sont correctement gérés, si les règles sont correctement appliquées, etc. Ce package vérifie également s'il y a des problèmes avec la grille (placements hors limites, mauvais placements).
@@ -142,7 +217,7 @@ Nous avons réalisé les tests dans deux packages distincts : un pour le swing 
 
 Nous n'avons obtenu aucun résultat négatif lors de ces tests.
 
-\newpage
+
 \section{Répartition du travail}
 \label{sec:distrubution}
 
@@ -184,11 +259,18 @@ Nous n'avons obtenu aucun résultat négatif lors de ces tests.
 \label{sec:conclusion}
 Ce projet de Bataille Navale nous a permis d’appliquer de manière concrète le modèle MVC, tout en développant un jeu fonctionnel et interactif. Grâce à une organisation rigoureuse des packages et une répartition efficace des tâches, nous avons pu structurer notre code de manière claire et modulaire.
 
-Nous avons rencontré plusieurs défis, notamment dans l’implémentation des règles du jeu, la gestion des événements en Swing et l’optimisation du déroulement des parties contre l’IA. Cependant, ces difficultés nous ont permis d’acquérir une meilleure maîtrise de la programmation en Java, ainsi que des bonnes pratiques en conception logicielle.
+Nous avons également mis en œuvre plusieurs patrons de conception essentiels en Java : le patron MVC pour séparer la logique métier, l’interface graphique et le contrôle des interactions ; le patron Listener pour gérer les événements utilisateur de manière souple et réactive via Swing ; et le patron Iterator, utilisé pour parcourir et manipuler les collections de manière abstraite et efficace. L’intégration de ces différents patrons a enrichi la qualité et la maintenabilité de notre code.
+
+Nous avons rencontré plusieurs défis, notamment dans l’implémentation des règles du jeu, la gestion des événements en Swing et l’optimisation du déroulement des parties contre le joueur aléatoire. Cependant, ces difficultés nous ont permis d’acquérir une meilleure maîtrise de la programmation en Java, ainsi que des bonnes pratiques en conception logicielle.
 
 Les tests réalisés ont confirmé la stabilité et la cohérence de notre implémentation, garantissant ainsi une expérience de jeu fluide et sans erreurs majeures. De plus, l’utilisation de Swing nous a permis de créer une interface utilisateur intuitive et réactive.
 
-En conclusion, ce projet a été une excellente occasion d’approfondir nos compétences en Java tout en réalisant un jeu classique mais toujours aussi captivant. 
-
+En conclusion, ce projet a été une excellente occasion d’approfondir nos compétences en Java tout en réalisant un jeu classique mais toujours aussi captivant, en exploitant pleinement les avantages des patrons de conception.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\textwidth]{diagramme.png}
+    \caption{Diagramme UML}
+    \label{fig:diagramme}
+\end{figure}
 
 \end{document}
